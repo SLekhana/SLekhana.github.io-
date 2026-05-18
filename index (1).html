@@ -1,0 +1,1725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Lekhana Sandra — AI & ML Engineer</title>
+<meta name="description" content="AI & ML Engineer. Research at NJIT IBAM Lab. 2 years at Capgemini. Open to roles in the US." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300;400;500;600;700&family=Sora:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg-0: #07090F;
+    --bg-1: #0B0F19;
+    --bg-2: #11172A;
+    --line: rgba(148, 163, 200, 0.10);
+    --line-2: rgba(148, 163, 200, 0.18);
+    --text: #E6EAF2;
+    --text-dim: #98A0B3;
+    --text-fade: #5A6377;
+    --blue: #3B82F6;
+    --blue-soft: #60A5FA;
+    --violet: #8B5CF6;
+    --cyan: #22D3EE;
+    --emerald: #34D399;
+    --amber: #F59E0B;
+    --rose: #FB7185;
+    --ok: #10B981;
+    --err: #EF4444;
+    --display: 'Instrument Serif', 'Times New Roman', serif;
+    --sans: 'Sora', system-ui, sans-serif;
+    --mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg-0);
+    color: var(--text);
+    font-family: var(--sans);
+    font-weight: 300;
+    line-height: 1.5;
+    overflow-x: hidden;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    cursor: crosshair;
+  }
+  ::selection { background: var(--cyan); color: var(--bg-0); }
+
+  .grid-bg {
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background-image:
+      radial-gradient(1200px 600px at 80% -10%, rgba(139, 92, 246, 0.18), transparent 60%),
+      radial-gradient(900px 500px at 0% 30%, rgba(59, 130, 246, 0.12), transparent 60%),
+      radial-gradient(700px 400px at 50% 100%, rgba(34, 211, 238, 0.10), transparent 60%),
+      linear-gradient(var(--bg-0), var(--bg-0));
+  }
+  .grid-bg::before {
+    content: ''; position: absolute; inset: 0;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+    -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+    opacity: 0.7;
+  }
+  .grid-bg::after {
+    content: ''; position: absolute; inset: 0;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    opacity: 0.04; mix-blend-mode: overlay;
+  }
+  .scanline { position: fixed; inset: 0; z-index: 1; pointer-events: none; opacity: 0.04; background: repeating-linear-gradient(180deg, transparent 0, transparent 2px, rgba(255,255,255,0.5) 2px, rgba(255,255,255,0.5) 3px); }
+
+  .boot {
+    position: fixed; inset: 0; z-index: 100;
+    background: var(--bg-0); display: flex; align-items: center; justify-content: center;
+    transition: opacity 0.6s ease 0.2s, visibility 0.6s ease 0.2s;
+  }
+  .boot.done { opacity: 0; visibility: hidden; }
+  .boot-inner { font-family: var(--mono); font-size: 13px; line-height: 1.8; color: var(--text-dim); width: min(640px, 90vw); }
+  .boot-line { opacity: 0; animation: bootLine 0.4s ease forwards; }
+  .boot-line .ok { color: var(--emerald); }
+  .boot-line .hl { color: var(--cyan); }
+  .boot-line:nth-child(1) { animation-delay: 0.1s; }
+  .boot-line:nth-child(2) { animation-delay: 0.3s; }
+  .boot-line:nth-child(3) { animation-delay: 0.5s; }
+  .boot-line:nth-child(4) { animation-delay: 0.7s; }
+  .boot-line:nth-child(5) { animation-delay: 0.9s; }
+  .boot-line:nth-child(6) { animation-delay: 1.1s; }
+  .boot-line:nth-child(7) { animation-delay: 1.3s; }
+  .boot-progress { margin-top: 18px; height: 2px; background: var(--line); overflow: hidden; }
+  .boot-progress-bar { width: 0%; height: 100%; background: linear-gradient(90deg, var(--blue), var(--cyan)); animation: bootProgress 1.7s ease forwards; }
+  @keyframes bootLine { from { opacity: 0; transform: translateX(-6px); } to { opacity: 1; transform: translateX(0); } }
+  @keyframes bootProgress { to { width: 100%; } }
+
+  .topbar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 10px 28px;
+    backdrop-filter: blur(14px);
+    background: linear-gradient(180deg, rgba(7,9,15,0.90), rgba(7,9,15,0.5));
+    border-bottom: 1px solid var(--line);
+    font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; color: var(--text-dim);
+  }
+  .topbar-left { display: flex; align-items: center; gap: 14px; }
+  .logo { display: inline-flex; align-items: center; gap: 9px; font-weight: 600; color: var(--text); letter-spacing: 0.02em; }
+  .logo-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--emerald); box-shadow: 0 0 0 4px rgba(16,185,129,0.18), 0 0 14px var(--emerald); animation: pulse 2.4s ease-in-out infinite; }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.55; } }
+  .topbar-right { display: flex; gap: 14px; align-items: center; }
+  .topbar-right .stat { display: inline-flex; gap: 6px; align-items: center; }
+  .topbar-right .lbl { color: var(--text-fade); }
+  .topbar-right .val { color: var(--text); }
+
+  .mode-toggles { display: flex; gap: 8px; align-items: center; margin-left: 8px; }
+  .mode-btn {
+    font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em; padding: 5px 10px;
+    border: 1px solid var(--line-2); background: transparent; color: var(--text-dim);
+    cursor: pointer; transition: all 0.25s ease; border-radius: 2px; text-transform: uppercase;
+  }
+  .mode-btn:hover { border-color: var(--cyan); color: var(--cyan); }
+  .mode-btn.active { background: var(--cyan); color: var(--bg-0); border-color: var(--cyan); }
+  .mode-btn.think-active { background: var(--violet); color: white; border-color: var(--violet); }
+
+  nav.sidenav {
+    position: fixed; right: 28px; top: 50%; transform: translateY(-50%);
+    z-index: 40; display: flex; flex-direction: column; gap: 14px;
+  }
+  nav.sidenav a {
+    width: 9px; height: 9px; border-radius: 50%; border: 1px solid var(--line-2);
+    background: transparent; transition: all 0.25s ease; position: relative;
+  }
+  nav.sidenav a::after {
+    content: attr(data-label); position: absolute; right: 22px; top: 50%; transform: translateY(-50%);
+    font-family: var(--mono); font-size: 10px; letter-spacing: 0.08em; color: var(--text-dim);
+    opacity: 0; pointer-events: none; transition: opacity 0.2s ease; white-space: nowrap;
+  }
+  nav.sidenav a:hover::after { opacity: 1; }
+  nav.sidenav a:hover { background: var(--cyan); border-color: var(--cyan); }
+  nav.sidenav a.active { background: var(--blue); border-color: var(--blue); box-shadow: 0 0 0 4px rgba(59,130,246,0.2); }
+
+  main { position: relative; z-index: 2; padding-top: 60px; }
+  section { padding: 110px 28px; max-width: 1280px; margin: 0 auto; position: relative; }
+  @media (max-width: 768px) { section { padding: 70px 20px; } }
+
+  .section-tag {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-family: var(--mono); font-size: 11px; letter-spacing: 0.18em; color: var(--cyan); text-transform: uppercase;
+    margin-bottom: 22px;
+  }
+  .section-tag::before { content: ''; width: 24px; height: 1px; background: var(--cyan); }
+
+  .hero { padding-top: 90px; padding-bottom: 80px; min-height: 92vh; display: flex; flex-direction: column; justify-content: center; }
+  .hero-grid { display: grid; grid-template-columns: 1.3fr 0.9fr; gap: 60px; align-items: end; }
+  @media (max-width: 1024px) { .hero-grid { grid-template-columns: 1fr; gap: 40px; align-items: start; } }
+
+  .hero h1 {
+    font-family: var(--display); font-weight: 400; font-style: italic;
+    font-size: clamp(54px, 9vw, 132px); line-height: 0.92; letter-spacing: -0.02em;
+    color: var(--text); margin-bottom: 26px;
+  }
+  .hero h1 .accent { color: var(--cyan); }
+  .hero h1 .nonital { font-style: normal; font-family: var(--sans); font-weight: 200; letter-spacing: -0.04em; }
+  .hero-sub {
+    font-family: var(--mono); font-size: 13px; letter-spacing: 0.04em; color: var(--text-dim);
+    max-width: 540px; margin-top: 30px; line-height: 1.7;
+  }
+  .hero-sub .typing { color: var(--text); border-right: 2px solid var(--cyan); padding-right: 2px; animation: caret 1s step-end infinite; }
+  @keyframes caret { 50% { border-color: transparent; } }
+
+  .adaptive-greeting {
+    font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; color: var(--amber);
+    margin-bottom: 14px; opacity: 0; transition: opacity 0.5s ease;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .adaptive-greeting.visible { opacity: 1; }
+
+  .adaptive-highlight {
+    display: none; margin-top: 20px; padding: 14px 18px;
+    border: 1px solid rgba(34,211,238,0.3); background: rgba(34,211,238,0.05);
+    font-family: var(--mono); font-size: 11px; color: var(--cyan); line-height: 1.7;
+  }
+  .adaptive-highlight.visible { display: block; }
+  .adaptive-highlight .hl-label { color: var(--text-fade); margin-right: 8px; }
+
+  /* Quick profile card */
+  .profile-card {
+    border: 1px solid var(--line-2); background: linear-gradient(180deg, rgba(17,23,42,0.6), rgba(11,15,25,0.6));
+    backdrop-filter: blur(10px); padding: 26px; border-radius: 4px;
+    font-family: var(--mono); font-size: 12px; line-height: 1.8;
+    position: relative; overflow: hidden;
+  }
+  .profile-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+    animation: scan 4s linear infinite;
+  }
+  @keyframes scan { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+  .profile-row { display: flex; justify-content: space-between; padding: 5px 0; border-bottom: 1px dashed var(--line); }
+  .profile-row:last-child { border-bottom: none; }
+  .profile-row .k { color: var(--text-fade); }
+  .profile-row .v { color: var(--text); }
+  .profile-row .v.ok { color: var(--emerald); }
+  .profile-row .v.hl { color: var(--cyan); }
+  .profile-card h4 {
+    font-family: var(--mono); font-weight: 500; font-size: 11px; letter-spacing: 0.18em; color: var(--violet);
+    text-transform: uppercase; margin-bottom: 14px;
+  }
+
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 60px; }
+  @media (max-width: 768px) { .kpis { grid-template-columns: repeat(2, 1fr); } }
+  .kpi {
+    border: 1px solid var(--line-2); padding: 22px 20px; background: rgba(11,15,25,0.5);
+    backdrop-filter: blur(6px); position: relative; overflow: hidden; transition: all 0.4s ease;
+  }
+  .kpi::before {
+    content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, transparent, rgba(34,211,238,0.06));
+    opacity: 0; transition: opacity 0.3s ease;
+  }
+  .kpi:hover { border-color: var(--cyan); transform: translateY(-3px); }
+  .kpi:hover::before { opacity: 1; }
+  .kpi .label { font-family: var(--mono); font-size: 10px; letter-spacing: 0.16em; color: var(--text-fade); text-transform: uppercase; margin-bottom: 12px; }
+  .kpi .value { font-family: var(--display); font-style: italic; font-size: 56px; line-height: 1; color: var(--text); margin-bottom: 4px; }
+  .kpi .unit { font-family: var(--mono); font-size: 11px; color: var(--cyan); margin-left: 4px; font-style: normal; }
+  .kpi .ctx { font-family: var(--mono); font-size: 10.5px; color: var(--text-dim); }
+
+  .h-display {
+    font-family: var(--display); font-style: italic; font-weight: 400;
+    font-size: clamp(36px, 5.5vw, 72px); line-height: 1; letter-spacing: -0.02em; color: var(--text);
+    margin-bottom: 18px;
+  }
+  .h-display .em { color: var(--cyan); }
+  .h-sub { font-family: var(--sans); font-weight: 300; font-size: 16px; line-height: 1.7; color: var(--text-dim); max-width: 640px; }
+
+  /* About blocks */
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 50px; }
+  @media (max-width: 768px) { .about-grid { grid-template-columns: 1fr; } }
+  .about-block {
+    border: 1px solid var(--line-2); padding: 26px; background: rgba(11,15,25,0.4);
+    backdrop-filter: blur(6px); transition: all 0.4s ease;
+  }
+  .about-block:hover { border-color: var(--violet); }
+  .about-block h4 { font-family: var(--mono); font-size: 11px; letter-spacing: 0.18em; color: var(--violet); margin-bottom: 16px; text-transform: uppercase; }
+  .about-block p { font-family: var(--sans); font-size: 14px; color: var(--text); line-height: 1.7; margin-bottom: 14px; }
+  .about-block .meta { font-family: var(--mono); font-size: 11px; color: var(--text-fade); margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--line); }
+  .about-block .meta span { color: var(--cyan); }
+
+  /* Timeline */
+  .timeline { display: flex; flex-direction: column; gap: 0; margin-top: 50px; position: relative; }
+  .tl-item {
+    display: grid; grid-template-columns: 110px 1fr 220px; gap: 30px; align-items: start;
+    padding: 28px 0; border-top: 1px solid var(--line); transition: background 0.3s ease;
+  }
+  .tl-item:last-child { border-bottom: 1px solid var(--line); }
+  .tl-item:hover { background: rgba(34, 211, 238, 0.025); }
+  .tl-year { font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; color: var(--cyan); padding-top: 6px; }
+  .tl-year .big { display: block; font-family: var(--display); font-style: italic; font-size: 48px; color: var(--text); margin-top: 4px; line-height: 1; }
+  .tl-title { font-family: var(--sans); font-weight: 400; font-size: 22px; color: var(--text); margin-bottom: 10px; }
+  .tl-org { font-family: var(--mono); font-size: 12px; color: var(--text-dim); margin-bottom: 14px; }
+  .tl-desc { font-family: var(--sans); font-weight: 300; font-size: 14px; color: var(--text-dim); line-height: 1.7; }
+  .tl-metrics { font-family: var(--mono); font-size: 11px; color: var(--text-fade); padding-top: 6px; line-height: 2; }
+  .tl-metrics .mlbl { color: var(--text-fade); }
+  .tl-metrics .mval { color: var(--emerald); }
+  @media (max-width: 768px) { .tl-item { grid-template-columns: 1fr; gap: 12px; } .tl-metrics { padding-top: 0; } }
+
+  /* Projects */
+  .projects { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 50px; }
+  @media (max-width: 1024px) { .projects { grid-template-columns: 1fr; } }
+  .project {
+    border: 1px solid var(--line-2); padding: 28px; background: rgba(11,15,25,0.5);
+    backdrop-filter: blur(6px); transition: all 0.4s ease; position: relative; overflow: hidden;
+    display: flex; flex-direction: column;
+  }
+  .project::before {
+    content: ''; position: absolute; top: 0; left: 0; width: 0%; height: 1px;
+    background: linear-gradient(90deg, var(--blue), var(--cyan)); transition: width 0.6s ease;
+  }
+  .project:hover { border-color: var(--cyan); transform: translateY(-3px); }
+  .project:hover::before { width: 100%; }
+  .project.featured { grid-column: 1 / -1; background: linear-gradient(135deg, rgba(17,23,42,0.8), rgba(11,15,25,0.6)); border-color: rgba(34,211,238,0.3); }
+
+  .proj-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; margin-bottom: 18px; flex-wrap: wrap; }
+  .proj-id { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.14em; color: var(--text-fade); }
+  .proj-badge {
+    font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em;
+    padding: 4px 10px; border: 1px solid var(--emerald); color: var(--emerald);
+    border-radius: 99px; text-transform: uppercase;
+  }
+  .proj-badge.active { color: var(--cyan); border-color: var(--cyan); }
+  .proj-title { font-family: var(--display); font-style: italic; font-size: 32px; color: var(--text); margin-bottom: 12px; line-height: 1.05; }
+  .project.featured .proj-title { font-size: 44px; }
+  .proj-desc { font-family: var(--sans); font-weight: 300; font-size: 14px; line-height: 1.75; color: var(--text-dim); margin-bottom: 22px; flex: 1; }
+  .proj-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; padding-top: 20px; border-top: 1px solid var(--line); }
+  .project.featured .proj-metrics { grid-template-columns: repeat(4, 1fr); }
+  @media (max-width: 600px) { .proj-metrics, .project.featured .proj-metrics { grid-template-columns: repeat(2, 1fr); } }
+  .proj-metric { font-family: var(--mono); font-size: 10.5px; }
+  .proj-metric .lbl { color: var(--text-fade); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 6px; }
+  .proj-metric .num { font-family: var(--display); font-style: italic; font-size: 26px; color: var(--text); }
+  .proj-metric .num.hl { color: var(--cyan); }
+  .proj-metric .num.em { color: var(--emerald); }
+  .proj-stack { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 18px; }
+  .proj-stack span { font-family: var(--mono); font-size: 10px; padding: 4px 9px; color: var(--text-dim); border: 1px solid var(--line-2); border-radius: 2px; }
+  .proj-link {
+    display: inline-flex; align-items: center; gap: 8px; margin-top: 18px;
+    font-family: var(--mono); font-size: 11px; color: var(--cyan); text-decoration: none;
+    border-bottom: 1px solid transparent; padding-bottom: 2px; transition: border 0.2s ease; align-self: flex-start;
+  }
+  .proj-link:hover { border-bottom-color: var(--cyan); }
+
+  /* Project action buttons */
+  .proj-actions { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; align-items: center; }
+  .proj-btn {
+    font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em; padding: 5px 11px;
+    border: 1px solid var(--line-2); background: transparent; color: var(--text-dim);
+    cursor: pointer; transition: all 0.2s ease; text-transform: uppercase;
+  }
+  .proj-btn:hover { border-color: var(--cyan); color: var(--cyan); }
+  .proj-btn.case-open { border-color: var(--amber); color: var(--amber); }
+
+  /* Think Mode */
+  .think-panel { display: none; margin-top: 20px; padding: 18px; border: 1px solid rgba(139,92,246,0.4); background: rgba(139,92,246,0.06); border-radius: 2px; }
+  body.thinking .think-panel { display: block; }
+  .think-panel-title { font-family: var(--mono); font-size: 10px; letter-spacing: 0.18em; color: var(--violet); text-transform: uppercase; margin-bottom: 14px; }
+  .think-row { display: grid; grid-template-columns: 120px 1fr; gap: 12px; padding: 7px 0; border-bottom: 1px dashed rgba(139,92,246,0.2); font-size: 13px; }
+  .think-row:last-child { border-bottom: none; }
+  .think-row .tk { font-family: var(--mono); font-size: 10px; color: var(--violet); letter-spacing: 0.08em; padding-top: 2px; }
+  .think-row .tv { font-family: var(--sans); font-weight: 300; color: var(--text-dim); line-height: 1.55; }
+  .think-row .tv strong { color: var(--text); font-weight: 400; }
+
+  /* Case Study */
+  .case-panel { display: none; margin-top: 16px; border: 1px solid rgba(245,158,11,0.3); background: rgba(245,158,11,0.04); padding: 20px; }
+  .case-panel.open { display: block; }
+  .case-panel-title { font-family: var(--mono); font-size: 10px; letter-spacing: 0.18em; color: var(--amber); text-transform: uppercase; margin-bottom: 16px; }
+  .case-step { display: grid; grid-template-columns: 80px 1fr; gap: 14px; padding: 9px 0; border-bottom: 1px dashed rgba(245,158,11,0.15); font-size: 14px; line-height: 1.6; }
+  .case-step:last-child { border-bottom: none; }
+  .case-step .cs-lbl { font-family: var(--mono); font-size: 10px; color: var(--amber); letter-spacing: 0.1em; padding-top: 3px; }
+  .case-step .cs-val { font-family: var(--sans); font-weight: 300; color: var(--text); }
+
+  /* Demo */
+  .demo-wrap { margin-top: 50px; border: 1px solid var(--line-2); background: rgba(11,15,25,0.5); padding: 32px; }
+  .demo-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; flex-wrap: wrap; gap: 12px; }
+  .demo-title { font-family: var(--mono); font-size: 12px; letter-spacing: 0.14em; color: var(--text); text-transform: uppercase; }
+  .demo-status { font-family: var(--mono); font-size: 10.5px; color: var(--cyan); display: inline-flex; align-items: center; gap: 8px; }
+  .demo-status::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--cyan); animation: pulse 1.6s infinite; }
+  .demo-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 30px; }
+  @media (max-width: 900px) { .demo-grid { grid-template-columns: 1fr; } }
+  .demo-controls label { display: block; font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; color: var(--text-fade); margin-bottom: 8px; text-transform: uppercase; }
+  .demo-controls input[type=range] { width: 100%; -webkit-appearance: none; height: 4px; background: var(--line-2); outline: none; margin: 6px 0 18px; }
+  .demo-controls input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; border-radius: 50%; background: var(--cyan); cursor: pointer; box-shadow: 0 0 12px var(--cyan); }
+  .demo-controls input[type=range]::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; background: var(--cyan); cursor: pointer; border: none; }
+  .demo-readout { font-family: var(--mono); font-size: 12.5px; line-height: 2; color: var(--text); }
+  .demo-readout .row { display: flex; justify-content: space-between; padding: 5px 0; border-bottom: 1px dashed var(--line); }
+  .demo-readout .v { color: var(--cyan); }
+  .demo-readout .v.ok { color: var(--emerald); }
+  .demo-output { background: var(--bg-0); border: 1px solid var(--line); height: 280px; position: relative; overflow: hidden; }
+  .demo-output svg { width: 100%; height: 100%; }
+  .demo-output .label { position: absolute; top: 12px; left: 14px; font-family: var(--mono); font-size: 10px; color: var(--text-fade); letter-spacing: 0.14em; }
+  .demo-output .legend { position: absolute; bottom: 10px; right: 14px; font-family: var(--mono); font-size: 10px; display: flex; gap: 14px; }
+  .demo-output .legend span::before { content: ''; display: inline-block; width: 10px; height: 2px; margin-right: 5px; vertical-align: middle; }
+  .demo-output .legend .pred { color: var(--cyan); } .demo-output .legend .pred::before { background: var(--cyan); }
+  .demo-output .legend .actual { color: var(--text-dim); } .demo-output .legend .actual::before { background: var(--text-dim); }
+
+  /* Skills */
+  .skills-stack { margin-top: 50px; display: flex; flex-direction: column; gap: 1px; background: var(--line); border: 1px solid var(--line); }
+  .skill-layer { display: grid; grid-template-columns: 200px 1fr; padding: 24px 26px; background: var(--bg-1); transition: background 0.3s ease; align-items: center; }
+  .skill-layer:hover { background: var(--bg-2); }
+  .skill-layer .layer-name { font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; color: var(--text-fade); text-transform: uppercase; }
+  .skill-layer .layer-name .num { color: var(--cyan); margin-right: 10px; }
+  .skill-layer .layer-items { display: flex; flex-wrap: wrap; gap: 8px; }
+  .skill-layer .layer-items span { font-family: var(--mono); font-size: 11.5px; padding: 5px 11px; background: rgba(255,255,255,0.04); color: var(--text); border: 1px solid var(--line-2); transition: all 0.2s ease; }
+  .skill-layer .layer-items span:hover { background: var(--cyan); color: var(--bg-0); border-color: var(--cyan); }
+  @media (max-width: 768px) { .skill-layer { grid-template-columns: 1fr; gap: 14px; } }
+
+  /* Knowledge graph */
+  .kg-wrap { margin-top: 50px; border: 1px solid var(--line-2); background: rgba(11,15,25,0.4); position: relative; overflow: hidden; }
+  .kg-canvas { width: 100%; height: 520px; display: block; }
+  .kg-legend { padding: 16px 24px; border-top: 1px solid var(--line); display: flex; gap: 24px; flex-wrap: wrap; font-family: var(--mono); font-size: 10.5px; color: var(--text-fade); }
+  .kg-legend span { display: flex; align-items: center; gap: 7px; }
+  .kg-legend span::before { content: ''; width: 10px; height: 10px; border-radius: 50%; }
+  .kg-legend .l-skill::before { background: var(--cyan); }
+  .kg-legend .l-project::before { background: var(--emerald); }
+  .kg-legend .l-domain::before { background: var(--violet); }
+
+  /* Notes */
+  .notes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 50px; }
+  @media (max-width: 1024px) { .notes { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 600px) { .notes { grid-template-columns: 1fr; } }
+  .note { border: 1px solid var(--line-2); padding: 24px; background: rgba(11,15,25,0.4); text-decoration: none; color: var(--text); display: flex; flex-direction: column; transition: all 0.4s ease; }
+  .note:hover { border-color: var(--cyan); transform: translateY(-3px); }
+  .note .num { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.14em; color: var(--cyan); margin-bottom: 16px; }
+  .note h5 { font-family: var(--display); font-style: italic; font-size: 22px; color: var(--text); line-height: 1.2; margin-bottom: 14px; flex: 1; }
+  .note .meta { font-family: var(--mono); font-size: 10.5px; color: var(--text-fade); display: flex; justify-content: space-between; padding-top: 14px; border-top: 1px dashed var(--line); }
+  .note .meta .read { color: var(--cyan); }
+
+  /* Chat */
+  .chat-section { background: linear-gradient(180deg, transparent, rgba(34,211,238,0.03), transparent); }
+  .chat-wrap { margin-top: 50px; max-width: 880px; margin-left: auto; margin-right: auto; border: 1px solid var(--line-2); background: rgba(11,15,25,0.7); backdrop-filter: blur(10px); overflow: hidden; }
+  .chat-head { display: flex; justify-content: space-between; align-items: center; padding: 16px 22px; border-bottom: 1px solid var(--line); font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; color: var(--text-dim); text-transform: uppercase; }
+  .chat-head-left { display: flex; align-items: center; gap: 10px; }
+  .chat-head-left .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--emerald); box-shadow: 0 0 8px var(--emerald); animation: pulse 1.8s infinite; }
+  .chat-head-right { color: var(--text-fade); font-size: 10px; }
+  .chat-body { padding: 22px; height: 380px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; scrollbar-width: thin; scrollbar-color: var(--line-2) transparent; }
+  .chat-body::-webkit-scrollbar { width: 6px; }
+  .chat-body::-webkit-scrollbar-thumb { background: var(--line-2); border-radius: 3px; }
+  .msg { max-width: 86%; padding: 13px 16px; font-size: 14px; line-height: 1.65; border-radius: 4px; }
+  .msg.user { align-self: flex-end; background: linear-gradient(135deg, var(--blue), var(--violet)); color: white; font-family: var(--sans); font-weight: 400; }
+  .msg.bot { align-self: flex-start; background: rgba(255,255,255,0.04); color: var(--text); border: 1px solid var(--line); font-family: var(--sans); font-weight: 300; }
+  .msg.bot .src { display: block; margin-top: 10px; font-family: var(--mono); font-size: 10.5px; color: var(--text-fade); letter-spacing: 0.06em; }
+  .msg.bot .src .tag { color: var(--cyan); }
+  .msg.bot.typing { display: inline-flex; gap: 5px; padding: 16px 18px; }
+  .msg.bot.typing span { width: 6px; height: 6px; border-radius: 50%; background: var(--text-dim); animation: typing 1.2s infinite; }
+  .msg.bot.typing span:nth-child(2) { animation-delay: 0.15s; }
+  .msg.bot.typing span:nth-child(3) { animation-delay: 0.3s; }
+  @keyframes typing { 0%,60%,100% { opacity: 0.3; transform: translateY(0); } 30% { opacity: 1; transform: translateY(-3px); } }
+  .chat-suggest { padding: 0 22px 16px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .chat-suggest button { font-family: var(--mono); font-size: 11px; padding: 6px 11px; cursor: pointer; background: transparent; color: var(--text-dim); border: 1px solid var(--line-2); transition: all 0.2s ease; border-radius: 99px; }
+  .chat-suggest button:hover { border-color: var(--cyan); color: var(--cyan); }
+  .chat-input { display: flex; align-items: center; padding: 14px 22px; border-top: 1px solid var(--line); background: rgba(7,9,15,0.6); }
+  .chat-input::before { content: '>'; font-family: var(--mono); color: var(--cyan); margin-right: 12px; font-weight: 600; }
+  .chat-input input { flex: 1; background: transparent; border: none; outline: none; font-family: var(--mono); font-size: 13px; color: var(--text); padding: 6px 0; }
+  .chat-input input::placeholder { color: var(--text-fade); }
+  .chat-input button { font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; cursor: pointer; background: transparent; color: var(--text-dim); border: 1px solid var(--line-2); padding: 6px 12px; transition: all 0.2s ease; }
+  .chat-input button:hover { border-color: var(--cyan); color: var(--cyan); }
+
+  /* Connect */
+  .connect { padding-bottom: 80px; }
+  .connect-grid { margin-top: 50px; display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 60px; }
+  @media (max-width: 900px) { .connect-grid { grid-template-columns: 1fr; gap: 30px; } }
+  .connect-cta { font-family: var(--display); font-style: italic; font-weight: 400; font-size: clamp(48px, 7vw, 96px); line-height: 0.95; color: var(--text); letter-spacing: -0.02em; }
+  .connect-cta .em { color: var(--cyan); }
+  .connect-meta { font-family: var(--mono); font-size: 11px; color: var(--text-fade); margin-top: 24px; line-height: 2; letter-spacing: 0.06em; }
+  .connect-meta .v { color: var(--emerald); }
+  .links { display: flex; flex-direction: column; gap: 14px; }
+  .links a { display: flex; justify-content: space-between; align-items: center; padding: 18px 20px; border: 1px solid var(--line-2); text-decoration: none; color: var(--text); font-family: var(--mono); font-size: 13px; background: rgba(11,15,25,0.4); transition: all 0.3s ease; position: relative; overflow: hidden; }
+  .links a::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--cyan); transform: scaleY(0); transform-origin: bottom; transition: transform 0.3s ease; }
+  .links a:hover::before { transform: scaleY(1); }
+  .links a:hover { background: rgba(11,15,25,0.7); padding-left: 26px; }
+  .links a .lbl { color: var(--text-fade); font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 4px; }
+  .links a .v { color: var(--text); }
+  .links a .arrow { color: var(--cyan); font-size: 18px; }
+
+  footer { border-top: 1px solid var(--line); padding: 30px 28px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; font-family: var(--mono); font-size: 10.5px; color: var(--text-fade); letter-spacing: 0.08em; }
+  footer .left { display: flex; align-items: center; gap: 10px; }
+  footer .right { display: flex; align-items: center; gap: 18px; }
+  footer .right .v { color: var(--text-dim); }
+
+  /* Exploration bar */
+  .explore-bar { position: fixed; bottom: 0; left: 0; right: 0; z-index: 45; padding: 10px 28px; background: linear-gradient(0deg, rgba(7,9,15,0.95), rgba(7,9,15,0.5)); border-top: 1px solid var(--line); backdrop-filter: blur(10px); display: flex; align-items: center; gap: 18px; font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em; color: var(--text-fade); transition: transform 0.4s ease; }
+  .explore-bar.hidden { transform: translateY(100%); }
+  .explore-label { white-space: nowrap; }
+  .explore-track { flex: 1; height: 2px; background: var(--line); position: relative; max-width: 300px; }
+  .explore-fill { height: 100%; background: linear-gradient(90deg, var(--blue), var(--cyan)); transition: width 0.6s ease; }
+  .explore-pct { color: var(--cyan); }
+  .explore-badge { padding: 3px 8px; border: 1px solid var(--line-2); color: var(--text-fade); font-size: 10px; letter-spacing: 0.1em; opacity: 0; transition: opacity 0.4s ease; }
+  .explore-badge.visible { opacity: 1; border-color: var(--amber); color: var(--amber); }
+  .explore-close { background: transparent; border: none; cursor: pointer; color: var(--text-fade); font-size: 14px; padding: 0 4px; line-height: 1; }
+  .explore-close:hover { color: var(--text); }
+
+  /* Recruiter Mode */
+  body.recruiter .recruiter-hidden { display: none !important; }
+  body.recruiter .project { border-color: rgba(52,211,153,0.3); }
+  body.recruiter .proj-metric .num.em, body.recruiter .proj-metric .num.hl { font-size: 32px; }
+  body.recruiter .section-tag { color: var(--emerald); }
+  body.recruiter .section-tag::before { background: var(--emerald); }
+  .recruiter-banner { display: none; margin-top: 18px; padding: 12px 18px; border: 1px solid rgba(52,211,153,0.4); background: rgba(52,211,153,0.06); font-family: var(--mono); font-size: 11px; color: var(--emerald); letter-spacing: 0.06em; }
+  body.recruiter .recruiter-banner { display: block; }
+
+  @media (max-width: 768px) {
+    nav.sidenav { display: none; }
+    .topbar { padding: 10px 16px; font-size: 10px; }
+    .topbar-right .stat { display: none; }
+    .hero h1 { font-size: 56px; }
+    .explore-bar { padding: 10px 16px; }
+    .mode-btn span.full { display: none; }
+  }
+
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.8s ease, transform 0.8s ease; }
+  .reveal.in { opacity: 1; transform: translateY(0); }
+
+  .cursor-glow { position: fixed; pointer-events: none; z-index: 1; mix-blend-mode: screen; width: 360px; height: 360px; border-radius: 50%; background: radial-gradient(circle, rgba(34,211,238,0.10), transparent 60%); transform: translate(-50%, -50%); transition: opacity 0.3s ease; }
+</style>
+</head>
+<body>
+
+<div class="boot" id="boot">
+  <div class="boot-inner">
+    <div class="boot-line">[<span class="ok">  OK  </span>] Loading portfolio — <span class="hl">Lekhana Sandra</span></div>
+    <div class="boot-line">[<span class="ok">  OK  </span>] Research: NJIT IBAM Lab · Capgemini · NASA-IBM</div>
+    <div class="boot-line">[<span class="ok">  OK  </span>] Projects: RAG · Fraud Detection · YOLOv1 · Bioprinting ML</div>
+    <div class="boot-line">[<span class="ok">  OK  </span>] Status: <span class="hl">Open to hire · F-1 / OPT eligible</span></div>
+    <div class="boot-line">[<span class="ok">  OK  </span>] Location: Newark, NJ — open to relocation</div>
+    <div class="boot-line">[<span class="ok">  OK  </span>] Chat assistant ready</div>
+    <div class="boot-line">&gt; <span class="hl">portfolio.live</span></div>
+    <div class="boot-progress"><div class="boot-progress-bar"></div></div>
+  </div>
+</div>
+
+<div class="grid-bg"></div>
+<div class="scanline"></div>
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<header class="topbar">
+  <div class="topbar-left">
+    <div class="logo">
+      <div class="logo-dot"></div>
+      <span>LEKHANA SANDRA</span>
+      <span style="color: var(--text-fade); margin-left: 6px;">// AI & ML Engineer</span>
+    </div>
+  </div>
+  <div class="topbar-right">
+    <span class="stat"><span class="lbl">STATUS</span> <span class="val" style="color: var(--emerald);">OPEN TO HIRE</span></span>
+    <span class="stat"><span class="lbl">BASED</span> <span class="val">NEWARK, NJ</span></span>
+    <span class="stat"><span class="lbl">VISA</span> <span class="val">F-1 / OPT</span></span>
+    <div class="mode-toggles">
+      <button class="mode-btn" id="recruiterBtn" title="Recruiter View: highlights impact, hides deep technical detail">👔 <span class="full">RECRUITER VIEW</span></button>
+      <button class="mode-btn" id="thinkBtn" title="Show my reasoning behind every project decision">🧠 <span class="full">HOW I THINK</span></button>
+    </div>
+  </div>
+</header>
+
+<nav class="sidenav">
+  <a href="#hero" data-label="HOME" class="active"></a>
+  <a href="#about" data-label="ABOUT"></a>
+  <a href="#career" data-label="EXPERIENCE"></a>
+  <a href="#projects" data-label="PROJECTS"></a>
+  <a href="#demo" data-label="LIVE DEMO"></a>
+  <a href="#stack" data-label="SKILLS"></a>
+  <a href="#graph" data-label="SKILLS MAP"></a>
+  <a href="#notes" data-label="WRITING"></a>
+  <a href="#chat" data-label="ASK ME"></a>
+  <a href="#connect" data-label="CONTACT"></a>
+</nav>
+
+<div class="explore-bar hidden" id="exploreBar">
+  <span class="explore-label">EXPLORED</span>
+  <div class="explore-track"><div class="explore-fill" id="exploreFill" style="width:0%"></div></div>
+  <span class="explore-pct" id="explorePct">0%</span>
+  <span class="explore-badge" id="exploreBadge">CURIOUS</span>
+  <button class="explore-close" id="exploreClose" title="Dismiss">✕</button>
+</div>
+
+<main>
+
+<!-- ─── HERO ─── -->
+<section class="hero" id="hero">
+  <div class="hero-grid">
+    <div>
+      <div class="section-tag">HELLO</div>
+      <div class="adaptive-greeting" id="adaptiveGreeting">Good morning — glad you stopped by.</div>
+      <h1>
+        I build AI<br>
+        that <span class="accent">actually</span><br>
+        <span class="nonital">works.</span>
+      </h1>
+      <div class="hero-sub">
+        <div style="color: var(--text-dim);">AI &amp; ML Engineer · Research Assistant at NJIT · ex-Capgemini</div>
+        <div style="margin-top: 8px; color: var(--text);">Currently: <span class="typing" id="typing"></span></div>
+      </div>
+      <div class="adaptive-highlight" id="adaptiveHighlight">
+        <span class="hl-label">NOTICED:</span><span id="adaptiveMsg">Here's something relevant based on what you've been looking at.</span>
+      </div>
+      <div class="recruiter-banner">
+        ✓ Recruiter View is on — showing key results and impact. Toggle off for the full technical detail.
+      </div>
+    </div>
+    <div class="profile-card">
+      <h4>// AT A GLANCE</h4>
+      <div class="profile-row"><span class="k">name</span><span class="v">Lekhana Sandra</span></div>
+      <div class="profile-row"><span class="k">role</span><span class="v hl">AI / ML Engineer</span></div>
+      <div class="profile-row"><span class="k">research</span><span class="v">NJIT IBAM Lab · NASA-IBM</span></div>
+      <div class="profile-row"><span class="k">industry exp</span><span class="v">2 yrs · Capgemini (Sr. Analyst)</span></div>
+      <div class="profile-row"><span class="k">degree</span><span class="v">M.S. Data Science, NJIT · 2026</span></div>
+      <div class="profile-row"><span class="k">best result</span><span class="v ok">R² = 0.9737 (solar prediction)</span></div>
+      <div class="profile-row"><span class="k">status</span><span class="v ok">OPEN TO HIRE</span></div>
+      <div class="profile-row"><span class="k">visa</span><span class="v">F-1 / OPT eligible</span></div>
+    </div>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi">
+      <div class="label">Solar Prediction R²</div>
+      <div class="value" data-counter="0.9737" data-decimals="4">0.0000</div>
+      <div class="ctx">NASA-IBM · NJIT thesis</div>
+    </div>
+    <div class="kpi">
+      <div class="label">Foundation Model Size</div>
+      <div class="value" data-counter="600" data-suffix="M+">0</div>
+      <div class="ctx">parameters fine-tuned</div>
+    </div>
+    <div class="kpi">
+      <div class="label">Survey Docs Processed</div>
+      <div class="value" data-counter="100" data-suffix="K+">0</div>
+      <div class="ctx">RAG pipeline · Capgemini</div>
+    </div>
+    <div class="kpi">
+      <div class="label">Fraud False Neg. Reduced</div>
+      <div class="value" data-counter="90" data-suffix="%">0</div>
+      <div class="ctx">real-time streaming system</div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── ABOUT ─── -->
+<section id="about">
+  <div class="section-tag">ABOUT ME</div>
+  <h2 class="h-display">
+    I bridge research <span class="em">and production.</span>
+  </h2>
+  <p class="h-sub">
+    I'm an AI/ML engineer currently doing research at NJIT while finishing my Master's in Data Science. Before this, I spent two years at Capgemini building production NLP systems that actually shipped and got used. I like problems that sit at the edge of what's figured out.
+  </p>
+
+  <div class="about-grid">
+    <div class="about-block">
+      <h4>// What I work on</h4>
+      <p>At NJIT's IBAM Lab, I'm applying ML to materials science — building models that help researchers understand how polymer composites behave during 3D bioprinting. Outside the lab, I work on LLM systems, RAG pipelines, and computer vision.</p>
+      <div class="meta">active areas <span>= [materials AI, LLMs, computer vision, MLOps]</span></div>
+    </div>
+    <div class="about-block">
+      <h4>// How I work</h4>
+      <p>I start with the problem, not the tools. I've found that spending time on data understanding and problem framing saves far more time than jumping straight into modeling. I write about what I build on Medium — it forces clarity.</p>
+      <div class="meta">approach <span>= understand first · build second · measure always</span></div>
+    </div>
+    <div class="about-block">
+      <h4>// Industry background</h4>
+      <p>Two years at Capgemini as a Senior Analyst (AI Engineer). I built NLP pipelines that ran on production AWS infrastructure, not in notebooks. Learned what it means to ship something that people depend on daily.</p>
+      <div class="meta">stack used in production <span>= [BERT, AWS, Databricks, Kafka, Docker]</span></div>
+    </div>
+    <div class="about-block">
+      <h4>// Right now</h4>
+      <p>Finishing my M.S. at NJIT (Dec 2026), actively applying for ML Engineer, Data Scientist, GenAI Engineer, and AI Research roles. Open to full-time and internships across the US. F-1 / OPT eligible.</p>
+      <div class="meta">status <span>= actively applying · available immediately</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── EXPERIENCE ─── -->
+<section id="career">
+  <div class="section-tag">EXPERIENCE</div>
+  <h2 class="h-display">
+    Where I've <span class="em">worked and learned.</span>
+  </h2>
+  <p class="h-sub">
+    A mix of industry and academia — each one built on the last.
+  </p>
+
+  <div class="timeline">
+
+    <div class="tl-item">
+      <div class="tl-year">NOW<span class="big">2025</span></div>
+      <div>
+        <div class="tl-title">ML Research Assistant — IBAM Lab, NJIT</div>
+        <div class="tl-org">Prof. Dr. Murat Guvendiren · Integrative Biomaterials & Additive Manufacturing Lab · Jan 2025 – Present</div>
+        <div class="tl-desc">
+          Working in Dr. Guvendiren's lab at NJIT, I apply machine learning to materials science challenges in biodegradable polymer research for 3D bioprinting. My role involves building predictive models and optimization pipelines for polymer composite formulations — helping the lab understand how material composition affects printability and mechanical behavior without running every combination through physical testing. This is interdisciplinary work: I have to understand enough polymer chemistry to build models that are actually useful to the scientists.
+        </div>
+      </div>
+      <div class="tl-metrics">
+        <div><span class="mlbl">lab</span> <span class="mval">IBAM Lab</span></div>
+        <div><span class="mlbl">focus</span> <span class="mval">3D bioprinting ML</span></div>
+        <div><span class="mlbl">domain</span> <span class="mval">materials science + AI</span></div>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-year">2025<span class="big">NOW</span></div>
+      <div>
+        <div class="tl-title">M.S. Data Science (Computational Track) — NJIT</div>
+        <div class="tl-org">New Jersey Institute of Technology · Jan 2025 – Dec 2026 · GPA 3.55</div>
+        <div class="tl-desc">
+          Coursework in deep learning, security & privacy, and ML systems. Also serving as a Teaching Assistant for the NJIT eSTEM Challenge program, where I mentor students on AI/ML research methodology and Python. The TA role has made me a much better communicator — you learn what you actually know by trying to explain it.
+        </div>
+      </div>
+      <div class="tl-metrics">
+        <div><span class="mlbl">GPA</span> <span class="mval">3.55</span></div>
+        <div><span class="mlbl">role</span> <span class="mval">RA + TA</span></div>
+        <div><span class="mlbl">graduating</span> <span class="mval">Dec 2026</span></div>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-year">2022<span class="big">2024</span></div>
+      <div>
+        <div class="tl-title">Senior Analyst (AI Engineer) — Capgemini</div>
+        <div class="tl-org">Bengaluru, India · Dec 2022 – Dec 2024 · Star Performer Award</div>
+        <div class="tl-desc">
+          Promoted from intern to Senior Analyst in the same year. I designed and owned production NLP pipelines — BERT and DistilBERT fine-tuning, SpaCy NER, GPT-based summarization — running over 10K+ documents at scale. Built the MLOps infrastructure on AWS: drift detection, automated retraining triggers, A/B experimentation comparing ML vs rule-based systems. Won the Star Performer Award for measurable business impact from these systems.
+        </div>
+      </div>
+      <div class="tl-metrics">
+        <div><span class="mlbl">decision time</span> <span class="mval">−30%</span></div>
+        <div><span class="mlbl">deploy cycles</span> <span class="mval">−35%</span></div>
+        <div><span class="mlbl">latency</span> <span class="mval">−40%</span></div>
+        <div><span class="mlbl">award</span> <span class="mval">Star Performer</span></div>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-year">2022<span class="big">AUG</span></div>
+      <div>
+        <div class="tl-title">AI Research Intern — Capgemini</div>
+        <div class="tl-org">Bengaluru, India · Aug 2022 – Dec 2022</div>
+        <div class="tl-desc">
+          First industry role out of undergrad. Cleaned and feature-engineered 50K+ records, built NLP pipelines with Hugging Face embeddings and SpaCy, and used ANOVA + Chi-Square tests to surface 3 key satisfaction drivers from unstructured survey data. Led to a 20% accuracy improvement and 30% reduction in manual review time.
+        </div>
+      </div>
+      <div class="tl-metrics">
+        <div><span class="mlbl">accuracy lift</span> <span class="mval">+20%</span></div>
+        <div><span class="mlbl">review time</span> <span class="mval">−30%</span></div>
+        <div><span class="mlbl">records</span> <span class="mval">50,000+</span></div>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-year">2018<span class="big">2022</span></div>
+      <div>
+        <div class="tl-title">B.Tech, Computer Science &amp; Engineering</div>
+        <div class="tl-org">Madanapalle Institute of Technology · India · GPA 3.38</div>
+        <div class="tl-desc">
+          Where it started. Four years of algorithms, data structures, and figuring out how computers actually work. The fundamentals I rely on today.
+        </div>
+      </div>
+      <div class="tl-metrics">
+        <div><span class="mlbl">graduated</span> <span class="mval">Jul 2022</span></div>
+        <div><span class="mlbl">GPA</span> <span class="mval">3.38</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ─── PROJECTS ─── -->
+<section id="projects">
+  <div class="section-tag">PROJECTS</div>
+  <h2 class="h-display">
+    Things I've <span class="em">actually built.</span>
+  </h2>
+  <p class="h-sub">
+    Every project here has real data, real results, and something I can speak to in depth. No toy demos.
+  </p>
+
+  <div class="projects">
+
+    <!-- IBAM Lab — Featured -->
+    <div class="project featured" data-domain="materials science bioprinting polymer ml">
+      <div class="proj-head">
+        <span class="proj-id">PROJECT 01 · NJIT IBAM LAB · IN PROGRESS</span>
+        <span class="proj-badge active">ACTIVE RESEARCH</span>
+      </div>
+      <div class="proj-title">ML for Biodegradable Polymer Research — IBAM Lab</div>
+      <div class="proj-desc">
+        As a Research Assistant in Prof. Dr. Murat Guvendiren's IBAM Lab at NJIT, I'm building machine learning pipelines to support research on biodegradable polymer composites for 3D bioprinting applications. The core challenge: polymer composite behavior (printability, mechanical properties, degradation rate) is complex and expensive to characterize experimentally. My work focuses on building predictive and optimization models that help researchers navigate the formulation space — PLA/PBAT blends with additives like MCC and HA — more efficiently. The project sits at the boundary of materials science and ML, which means constant back-and-forth with domain experts to make sure the models are actually answering the right questions.
+      </div>
+      <div class="proj-metrics">
+        <div class="proj-metric"><div class="lbl">Lab</div><div class="num hl" style="font-size:18px;">IBAM</div></div>
+        <div class="proj-metric"><div class="lbl">Supervisor</div><div class="num" style="font-size:16px;">Dr. Guvendiren</div></div>
+        <div class="proj-metric"><div class="lbl">Domain</div><div class="num" style="font-size:16px;">Bioprinting</div></div>
+        <div class="proj-metric"><div class="lbl">Status</div><div class="num em" style="font-size:18px;">Ongoing</div></div>
+      </div>
+      <div class="proj-stack">
+        <span>Python</span><span>Scikit-learn</span><span>PyTorch</span><span>Bayesian Optimization</span><span>Pandas</span><span>Materials ML</span>
+      </div>
+      <div class="think-panel">
+        <div class="think-panel-title">// WHY THIS WORK MATTERS TO ME</div>
+        <div class="think-row">
+          <span class="tk">THE CHALLENGE</span>
+          <span class="tv">Polymer research generates a lot of data but running every experiment is slow and expensive. ML can help identify <strong>which combinations are worth testing</strong> before anyone runs a single experiment.</span>
+        </div>
+        <div class="think-row">
+          <span class="tk">WHAT I BRING</span>
+          <span class="tv">I'm not a materials scientist — so I have to listen carefully and ask the right questions. That translation work between domain knowledge and model design is actually the hardest and most interesting part.</span>
+        </div>
+        <div class="think-row">
+          <span class="tk">WHAT I'VE LEARNED</span>
+          <span class="tv">Interdisciplinary research forces you to build <strong>explainable models</strong>. A black-box prediction that scientists can't reason about is nearly useless — interpretability is a feature here, not a nice-to-have.</span>
+        </div>
+      </div>
+      <div class="proj-actions">
+        <button class="proj-btn" onclick="toggleCase(this)">📋 EXPLAIN SIMPLY</button>
+      </div>
+      <div class="case-panel">
+        <div class="case-panel-title">// IN PLAIN ENGLISH</div>
+        <div class="case-step"><span class="cs-lbl">WHAT</span><span class="cs-val">Biodegradable plastics used in agriculture and medicine need to be precisely engineered. Figuring out the right combination of materials takes hundreds of physical experiments — or one good ML model.</span></div>
+        <div class="case-step"><span class="cs-lbl">HOW</span><span class="cs-val">I build models that predict material properties (like strength and degradability) from the formulation recipe, so researchers can narrow down which experiments to actually run.</span></div>
+        <div class="case-step"><span class="cs-lbl">WHY IT MATTERS</span><span class="cs-val">Better biodegradable polymers could replace conventional plastics in medical implants, agricultural films, and packaging. Faster research cycles mean faster real-world impact.</span></div>
+      </div>
+    </div>
+
+    <!-- RAG System -->
+    <div class="project" data-domain="nlp genai rag llm">
+      <div class="proj-head">
+        <span class="proj-id">PROJECT 02 · LLM + RAG · CAPGEMINI</span>
+        <span class="proj-badge">SHIPPED</span>
+      </div>
+      <div class="proj-title">RAG Survey Response Summarizer</div>
+      <div class="proj-desc">
+        Built end-to-end at Capgemini: a retrieval-augmented generation system over 100K+ customer survey responses. Used hybrid retrieval — BM25 for keyword matching, dense FAISS for semantic similarity — with ChromaDB for persistent storage. Added prompt guardrails and few-shot examples to keep GPT from hallucinating. Evaluated with ROUGE scores, held-out theme sets, and human review. Deployed via FastAPI + Streamlit.
+      </div>
+      <div class="proj-metrics">
+        <div class="proj-metric"><div class="lbl">Docs</div><div class="num">100K+</div></div>
+        <div class="proj-metric"><div class="lbl">Review Time</div><div class="num em">−50%</div></div>
+        <div class="proj-metric"><div class="lbl">vs Keyword Search</div><div class="num hl">+20%</div></div>
+      </div>
+      <div class="proj-stack">
+        <span>LangChain</span><span>FAISS</span><span>ChromaDB</span><span>BM25</span><span>FastAPI</span><span>Streamlit</span>
+      </div>
+      <div class="think-panel">
+        <div class="think-panel-title">// MY REASONING</div>
+        <div class="think-row">
+          <span class="tk">HYBRID RETRIEVAL</span>
+          <span class="tv">Keyword search misses paraphrases; pure semantic search misses abbreviations and proper nouns. Combining both made the system <strong>actually reliable</strong> across the messy survey language real customers use.</span>
+        </div>
+        <div class="think-row">
+          <span class="tk">GUARDRAILS</span>
+          <span class="tv">Early version would confidently summarize themes that weren't in the data. Added cosine similarity thresholds — if retrieved chunks score below 0.65, the system flags low confidence instead of guessing.</span>
+        </div>
+      </div>
+      <div class="proj-actions">
+        <button class="proj-btn" onclick="toggleCase(this)">📋 EXPLAIN SIMPLY</button>
+      </div>
+      <div class="case-panel">
+        <div class="case-panel-title">// IN PLAIN ENGLISH</div>
+        <div class="case-step"><span class="cs-lbl">PROBLEM</span><span class="cs-val">100,000+ customer survey responses. Reading them took weeks. Keyword search missed what people actually meant.</span></div>
+        <div class="case-step"><span class="cs-lbl">SOLUTION</span><span class="cs-val">An AI system that understands the question, finds the most relevant responses, and writes a cited summary — in seconds.</span></div>
+        <div class="case-step"><span class="cs-lbl">RESULT</span><span class="cs-val">Analysis time dropped 50%. Theme detection improved 20% over the old system. Stakeholders could ask questions in plain English and get trustworthy answers back.</span></div>
+      </div>
+    </div>
+
+    <!-- Fraud Detection -->
+    <div class="project" data-domain="fraud anomaly streaming mlops">
+      <div class="proj-head">
+        <span class="proj-id">PROJECT 03 · STREAMING · DEEP LEARNING</span>
+        <span class="proj-badge">SHIPPED</span>
+      </div>
+      <div class="proj-title">Real-Time Fraud Detection with LLM Explainability</div>
+      <div class="proj-desc">
+        Stacked two models: an AutoEncoder for anomaly scoring, and a Gradient Boosting classifier that uses the anomaly score as a feature alongside engineered signals (transaction velocity, geolocation haversine distance, merchant risk profiles). Added an LLM explainability layer via LangChain + GPT-4 that auto-generates plain-English fraud justifications from SHAP values. Streaming via Kafka + Spark + AWS Lambda.
+      </div>
+      <div class="proj-metrics">
+        <div class="proj-metric"><div class="lbl">Precision Lift</div><div class="num em">+15%</div></div>
+        <div class="proj-metric"><div class="lbl">False Negatives</div><div class="num em">−90%</div></div>
+        <div class="proj-metric"><div class="lbl">Latency</div><div class="num hl">−40%</div></div>
+      </div>
+      <div class="proj-stack">
+        <span>Kafka</span><span>Spark</span><span>AWS Lambda</span><span>XGBoost</span><span>SHAP</span><span>LangChain</span>
+      </div>
+      <div class="think-panel">
+        <div class="think-panel-title">// MY REASONING</div>
+        <div class="think-row">
+          <span class="tk">WHY STACK?</span>
+          <span class="tv">The AutoEncoder finds statistical outliers; the GBM decides if it's actually fraud. Passing the anomaly score as a feature means the GBM <strong>learns when the anomaly detector is trustworthy</strong> — big reduction in false positives.</span>
+        </div>
+        <div class="think-row">
+          <span class="tk">WHY LLM?</span>
+          <span class="tv">A score of 0.87 means nothing to a fraud analyst. GPT-4 converts SHAP values into a readable explanation the analyst can use in a compliance audit. The model output becomes <strong>actually actionable</strong>.</span>
+        </div>
+      </div>
+      <div class="proj-actions">
+        <button class="proj-btn" onclick="toggleCase(this)">📋 EXPLAIN SIMPLY</button>
+      </div>
+      <div class="case-panel">
+        <div class="case-panel-title">// IN PLAIN ENGLISH</div>
+        <div class="case-step"><span class="cs-lbl">PROBLEM</span><span class="cs-val">Fraud happens in milliseconds. Batch processing catches it hours later — too late. Analysts also needed explanations they could show in compliance reviews.</span></div>
+        <div class="case-step"><span class="cs-lbl">SOLUTION</span><span class="cs-val">Real-time detection pipeline that scores every transaction as it happens and automatically writes a plain-English explanation for each flagged one.</span></div>
+        <div class="case-step"><span class="cs-lbl">RESULT</span><span class="cs-val">Missed fraud dropped 90%. System runs under 40ms per transaction. Compliance team now has readable justifications instead of raw model scores.</span></div>
+      </div>
+    </div>
+
+    <!-- YOLOv1 -->
+    <div class="project" data-domain="computer vision cnn object detection pytorch">
+      <div class="proj-head">
+        <span class="proj-id">PROJECT 04 · COMPUTER VISION · FROM SCRATCH</span>
+        <span class="proj-badge">SHIPPED</span>
+      </div>
+      <div class="proj-title">YOLOv1 from scratch in PyTorch</div>
+      <div class="proj-desc">
+        Full reimplementation of the original 2016 YOLO paper — no shortcuts, no pretrained weights. 24-layer CNN backbone, 7×7 grid detection head, bounding box regression, multi-class prediction. Optimized with PyTorch Lightning, FP16 mixed precision, a custom CUDA NMS kernel I wrote to remove a CPU bottleneck, and OpenCV mosaic augmentation.
+      </div>
+      <div class="proj-metrics">
+        <div class="proj-metric"><div class="lbl">mAP on Pascal VOC</div><div class="num em">92%</div></div>
+        <div class="proj-metric"><div class="lbl">Throughput</div><div class="num hl">3×</div></div>
+        <div class="proj-metric"><div class="lbl">Inference Speed</div><div class="num">45 FPS</div></div>
+      </div>
+      <div class="proj-stack">
+        <span>PyTorch Lightning</span><span>CUDA</span><span>FP16</span><span>OpenCV</span><span>W&amp;B</span>
+      </div>
+      <div class="think-panel">
+        <div class="think-panel-title">// MY REASONING</div>
+        <div class="think-row">
+          <span class="tk">WHY FROM SCRATCH?</span>
+          <span class="tv">Using a pretrained model hides all the mechanics. Implementing from the paper means you understand <strong>every grid cell, anchor, and loss term</strong>. That understanding transfers when debugging any modern detector.</span>
+        </div>
+        <div class="think-row">
+          <span class="tk">CUSTOM NMS KERNEL</span>
+          <span class="tv">torchvision's NMS runs on CPU. Writing a CUDA kernel moved it to the GPU entirely, cutting the CPU-GPU transfer overhead that was the real bottleneck. That's where the 45 FPS came from.</span>
+        </div>
+      </div>
+      <div class="proj-actions">
+        <a class="proj-link" href="https://github.com/SLekhana/yolov1-pytorch" target="_blank" rel="noopener">VIEW REPO →</a>
+        <button class="proj-btn" onclick="toggleCase(this)">📋 EXPLAIN SIMPLY</button>
+      </div>
+      <div class="case-panel">
+        <div class="case-panel-title">// IN PLAIN ENGLISH</div>
+        <div class="case-step"><span class="cs-lbl">GOAL</span><span class="cs-val">Understand real-time object detection deeply enough to implement it from a research paper — no libraries, no pretrained models, no shortcuts.</span></div>
+        <div class="case-step"><span class="cs-lbl">HOW</span><span class="cs-val">Coded the full 2016 YOLO paper: divide the image into a grid, each cell predicts boxes and class probabilities. Then optimized for speed with custom GPU code.</span></div>
+        <div class="case-step"><span class="cs-lbl">RESULT</span><span class="cs-val">92% accuracy on the Pascal VOC benchmark, 45 frames per second — fast enough for real-time use on edge devices.</span></div>
+      </div>
+    </div>
+
+    <!-- Surya / NASA-IBM -->
+    <div class="project" data-domain="heliophysics nlp research nasa">
+      <div class="proj-head">
+        <span class="proj-id">PROJECT 05 · NJIT × IBM × NASA · THESIS</span>
+        <span class="proj-badge active">RUNNING</span>
+      </div>
+      <div class="proj-title">Validating NASA-IBM's Surya Solar Foundation Model</div>
+      <div class="proj-desc">
+        For my NJIT thesis, I validated Surya — a 600M+ parameter vision transformer NASA and IBM pretrained on 12+ years of solar imagery — across four SuryaBench tasks. The most challenging was EUV spectra prediction: using AIA multi-channel images to reconstruct irradiance measurements from a decommissioned instrument. I built custom PyTorch DataLoaders, ran fine-tuning on NJIT's HPC cluster using IBM's TerraTorch framework, and achieved R² = 0.9737. Results are being prepared for workshop submission.
+      </div>
+      <div class="proj-metrics">
+        <div class="proj-metric"><div class="lbl">EUV R²</div><div class="num em">0.9737</div></div>
+        <div class="proj-metric"><div class="lbl">Model Size</div><div class="num">600M+</div></div>
+        <div class="proj-metric"><div class="lbl">Training Data</div><div class="num">12+ yrs</div></div>
+        <div class="proj-metric"><div class="lbl">Tasks Completed</div><div class="num hl">4 / 4</div></div>
+      </div>
+      <div class="proj-stack">
+        <span>PyTorch</span><span>TerraTorch</span><span>Vision Transformer</span><span>Transfer Learning</span><span>FlareDB</span><span>NJIT HPC</span>
+      </div>
+      <div class="think-panel">
+        <div class="think-panel-title">// MY REASONING</div>
+        <div class="think-row">
+          <span class="tk">WHY TERRATORCH?</span>
+          <span class="tv">IBM's framework provides geospatial-pretrained ViT backbones. Adapting it to heliophysics gave us <strong>spatial priors from satellite imagery</strong> — far better starting point than training from scratch on limited solar data.</span>
+        </div>
+        <div class="think-row">
+          <span class="tk">HARD PART</span>
+          <span class="tv">The domain shift between Earth observation imagery and solar EUV data is significant. Most of the work was in the <strong>data pipeline and evaluation methodology</strong>, not the model architecture itself.</span>
+        </div>
+      </div>
+      <div class="proj-actions">
+        <button class="proj-btn" onclick="toggleCase(this)">📋 EXPLAIN SIMPLY</button>
+      </div>
+      <div class="case-panel">
+        <div class="case-panel-title">// IN PLAIN ENGLISH</div>
+        <div class="case-step"><span class="cs-lbl">PROBLEM</span><span class="cs-val">NASA has an old solar instrument that's been decommissioned. Researchers want to reconstruct what it would have measured — without relaunching it.</span></div>
+        <div class="case-step"><span class="cs-lbl">APPROACH</span><span class="cs-val">Fine-tuned a 600M-parameter AI model (originally trained on satellite imagery) to translate between two solar telescope types, using 12 years of historical data.</span></div>
+        <div class="case-step"><span class="cs-lbl">RESULT</span><span class="cs-val">R² = 0.9737 — the model explains 97% of the variance in real measurements. Near-instrument-grade accuracy, from software alone.</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ─── LIVE DEMO ─── -->
+<section id="demo">
+  <div class="section-tag">INTERACTIVE DEMO</div>
+  <h2 class="h-display">
+    Try the solar prediction <span class="em">model live.</span>
+  </h2>
+  <p class="h-sub">
+    A simulated version of the EUV spectra prediction from my NJIT thesis. Adjust the wavelength, time offset, and noise — watch predicted vs actual irradiance update in real time. (Simulated visualization — the real model ran on NJIT's HPC cluster.)
+  </p>
+
+  <div class="demo-wrap">
+    <div class="demo-head">
+      <div class="demo-title">EUV IRRADIANCE PREDICTION — SURYA MODEL</div>
+      <div class="demo-status">interactive — try the sliders</div>
+    </div>
+    <div class="demo-grid">
+      <div class="demo-controls">
+        <label for="wl">Wavelength (Å)</label>
+        <input id="wl" type="range" min="100" max="1700" value="304" />
+        <label for="ts">Timestamp offset (days)</label>
+        <input id="ts" type="range" min="0" max="365" value="120" />
+        <label for="noise">Observation noise σ</label>
+        <input id="noise" type="range" min="0" max="100" value="20" />
+
+        <div class="demo-readout" style="margin-top: 22px;">
+          <div class="row"><span>Wavelength</span><span class="v" id="wlOut">304 Å</span></div>
+          <div class="row"><span>Timestamp</span><span class="v" id="tsOut">+120d</span></div>
+          <div class="row"><span>Predicted irradiance</span><span class="v" id="irrOut">—</span></div>
+          <div class="row"><span>Model R²</span><span class="v ok" id="r2Out">0.9737</span></div>
+          <div class="row"><span>Inference time</span><span class="v" id="latOut">12 ms</span></div>
+        </div>
+      </div>
+      <div class="demo-output">
+        <div class="label">EUV SPECTRAL IRRADIANCE — PREDICTED vs ACTUAL</div>
+        <svg id="demoChart" viewBox="0 0 700 280" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="predGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.4" />
+              <stop offset="100%" stop-color="#22D3EE" stop-opacity="0" />
+            </linearGradient>
+          </defs>
+          <g id="gridLines"></g>
+          <path id="actualPath" fill="none" stroke="#98A0B3" stroke-width="1.5" stroke-dasharray="3,3" />
+          <path id="predFill" fill="url(#predGrad)" />
+          <path id="predPath" fill="none" stroke="#22D3EE" stroke-width="2" />
+          <circle id="livePoint" r="4" fill="#22D3EE">
+            <animate attributeName="r" values="4;7;4" dur="1.5s" repeatCount="indefinite" />
+          </circle>
+        </svg>
+        <div class="legend">
+          <span class="pred">PREDICTED</span>
+          <span class="actual">ACTUAL</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SKILLS ─── -->
+<section id="stack">
+  <div class="section-tag">SKILLS & TOOLS</div>
+  <h2 class="h-display">
+    What I work <span class="em">with.</span>
+  </h2>
+  <p class="h-sub">
+    Ordered from highest level to lowest — research and modeling at the top, infrastructure at the bottom. These are tools I've used in production or serious research, not just tutorials.
+  </p>
+
+  <div class="skills-stack">
+    <div class="skill-layer">
+      <div class="layer-name"><span class="num">01</span>RESEARCH</div>
+      <div class="layer-items">
+        <span>Foundation Models</span><span>Vision Transformers</span><span>RAG Architecture</span><span>LLM Fine-Tuning</span><span>LoRA / PEFT</span><span>Prompt Engineering</span><span>RAGAS Eval</span><span>Transfer Learning</span><span>Materials ML</span>
+      </div>
+    </div>
+    <div class="skill-layer">
+      <div class="layer-name"><span class="num">02</span>MODELING</div>
+      <div class="layer-items">
+        <span>PyTorch</span><span>PyTorch Lightning</span><span>TensorFlow</span><span>Hugging Face</span><span>LangChain</span><span>LlamaIndex</span><span>Scikit-learn</span><span>XGBoost</span><span>SpaCy</span><span>ONNX</span>
+      </div>
+    </div>
+    <div class="skill-layer">
+      <div class="layer-name"><span class="num">03</span>DATA</div>
+      <div class="layer-items">
+        <span>Spark / PySpark</span><span>Kafka</span><span>Airflow</span><span>Databricks</span><span>Delta Lake</span><span>FAISS</span><span>ChromaDB</span><span>PostgreSQL</span><span>Snowflake</span><span>Redis</span><span>MongoDB</span>
+      </div>
+    </div>
+    <div class="skill-layer">
+      <div class="layer-name"><span class="num">04</span>DEPLOYMENT</div>
+      <div class="layer-items">
+        <span>AWS (SageMaker, ECS, Lambda)</span><span>Docker</span><span>Kubernetes</span><span>Terraform</span><span>GitHub Actions</span><span>CI/CD</span><span>MLflow</span><span>Weights &amp; Biases</span>
+      </div>
+    </div>
+    <div class="skill-layer">
+      <div class="layer-name"><span class="num">05</span>SERVING</div>
+      <div class="layer-items">
+        <span>FastAPI</span><span>Flask</span><span>Streamlit</span><span>RESTful APIs</span><span>Microservices</span><span>JWT</span><span>WebSockets</span>
+      </div>
+    </div>
+    <div class="skill-layer">
+      <div class="layer-name"><span class="num">06</span>LANGUAGES</div>
+      <div class="layer-items">
+        <span>Python</span><span>SQL (Advanced)</span><span>R</span><span>C++</span><span>Java</span><span>JavaScript</span><span>Bash</span>
+      </div>
+    </div>
+    <div class="skill-layer">
+      <div class="layer-name"><span class="num">07</span>ANALYSIS & VIZ</div>
+      <div class="layer-items">
+        <span>Power BI</span><span>Tableau</span><span>Matplotlib</span><span>Seaborn</span><span>Plotly</span><span>Hypothesis Testing</span><span>A/B Experimentation</span><span>Bayesian Methods</span><span>SHAP / LIME</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── KNOWLEDGE GRAPH ─── -->
+<section id="graph">
+  <div class="section-tag">SKILLS MAP</div>
+  <h2 class="h-display">
+    How everything <span class="em">connects.</span>
+  </h2>
+  <p class="h-sub">
+    Skills and projects as a network — hover any node to see what's related. Every edge is a real connection between something I know and something I've built.
+  </p>
+  <div class="kg-wrap">
+    <canvas class="kg-canvas" id="kgCanvas"></canvas>
+    <div class="kg-legend">
+      <span class="l-skill">SKILL / TOOL</span>
+      <span class="l-project">PROJECT</span>
+      <span class="l-domain">DOMAIN</span>
+    </div>
+  </div>
+</section>
+
+<!-- ─── WRITING ─── -->
+<section id="notes">
+  <div class="section-tag">WRITING</div>
+  <h2 class="h-display">
+    I write about what <span class="em">I build.</span>
+  </h2>
+  <p class="h-sub">
+    A series on the engineering side of GenAI systems — RAG, vector stores, hybrid retrieval, LangChain. Written while building the projects above. If I can explain it clearly, I actually understand it.
+  </p>
+
+  <div class="notes">
+    <a class="note" href="https://medium.com/me/stories?tab=posts-published" target="_blank" rel="noopener">
+      <div class="num">PART 01</div>
+      <h5>Foundations of Modern GenAI Systems</h5>
+      <div class="meta"><span>medium.com</span><span class="read">READ →</span></div>
+    </a>
+    <a class="note" href="https://medium.com/me/stories?tab=posts-published" target="_blank" rel="noopener">
+      <div class="num">PART 02</div>
+      <h5>From Embeddings to Vector Stores: FAISS in Practice</h5>
+      <div class="meta"><span>medium.com</span><span class="read">READ →</span></div>
+    </a>
+    <a class="note" href="https://medium.com/me/stories?tab=posts-published" target="_blank" rel="noopener">
+      <div class="num">PART 03</div>
+      <h5>Hybrid Retrieval: Why BM25 + Dense Wins</h5>
+      <div class="meta"><span>medium.com</span><span class="read">READ →</span></div>
+    </a>
+    <a class="note" href="https://medium.com/me/stories?tab=posts-published" target="_blank" rel="noopener">
+      <div class="num">PART 04</div>
+      <h5>Building RAG Pipelines with LangChain</h5>
+      <div class="meta"><span>medium.com</span><span class="read">READ →</span></div>
+    </a>
+    <a class="note" href="https://medium.com/me/stories?tab=posts-published" target="_blank" rel="noopener">
+      <div class="num">PART 05</div>
+      <h5>Prompt Engineering with Guardrails</h5>
+      <div class="meta"><span>medium.com</span><span class="read">READ →</span></div>
+    </a>
+    <a class="note" href="https://medium.com/me/stories?tab=posts-published" target="_blank" rel="noopener">
+      <div class="num">MORE STORIES</div>
+      <h5>See all published articles on Medium</h5>
+      <div class="meta"><span>medium.com/@lekhana.sandra</span><span class="read">READ ALL →</span></div>
+    </a>
+  </div>
+</section>
+
+<!-- ─── CHAT ─── -->
+<section id="chat" class="chat-section">
+  <div class="section-tag">ASK ME ANYTHING</div>
+  <h2 class="h-display">
+    Have a question? <span class="em">Just ask.</span>
+  </h2>
+  <p class="h-sub">
+    This assistant knows my background, projects, research, and availability. Ask about anything on this page — or what I'm looking for next.
+  </p>
+
+  <div class="chat-wrap">
+    <div class="chat-head">
+      <div class="chat-head-left">
+        <div class="dot"></div>
+        <span>Lekhana's Portfolio Assistant</span>
+      </div>
+      <div class="chat-head-right">answers from real résumé data</div>
+    </div>
+    <div class="chat-body" id="chatBody">
+      <div class="msg bot">
+        Hi! I'm a chat assistant built on Lekhana's background and projects. Ask me about her IBAM Lab research, Capgemini experience, GenAI work, what she's looking for, or how to reach her.
+        <span class="src"><span class="tag">[source]</span> portfolio knowledge base</span>
+      </div>
+    </div>
+    <div class="chat-suggest" id="chatSuggest">
+      <button data-q="Tell me about the IBAM Lab research">IBAM Lab research</button>
+      <button data-q="What's your strongest project?">strongest project</button>
+      <button data-q="Do you have GenAI and RAG experience?">GenAI / RAG</button>
+      <button data-q="What roles are you applying for?">roles &amp; availability</button>
+      <button data-q="Where did you work?">work experience</button>
+      <button data-q="How can I contact you?">contact info</button>
+    </div>
+    <div class="chat-input">
+      <input id="chatInput" type="text" placeholder="ask me anything — press enter" autocomplete="off" />
+      <button id="chatSend">SEND</button>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CONNECT ─── -->
+<section id="connect" class="connect">
+  <div class="section-tag">GET IN TOUCH</div>
+  <div class="connect-grid">
+    <div>
+      <div class="connect-cta">
+        Let's <span class="em">talk</span><br>
+        about something <span class="em">real.</span>
+      </div>
+      <div class="connect-meta">
+        <div>// Based in Newark, NJ — open to relocation</div>
+        <div>// F-1 / OPT eligible</div>
+        <div>// Status: <span class="v">OPEN TO HIRE</span></div>
+        <div>// Looking for: ML / AI Engineer · Data Scientist · GenAI · Research roles</div>
+        <div>// Response time: within 24 hours</div>
+      </div>
+    </div>
+    <div class="links">
+      <a href="mailto:lekhana.sandra@gmail.com">
+        <div><div class="lbl">EMAIL</div><div class="v">lekhana.sandra@gmail.com</div></div>
+        <span class="arrow">↗</span>
+      </a>
+      <a href="tel:+18623720906">
+        <div><div class="lbl">PHONE</div><div class="v">+1 (862) 372-0906</div></div>
+        <span class="arrow">↗</span>
+      </a>
+      <a href="https://github.com/SLekhana" target="_blank" rel="noopener">
+        <div><div class="lbl">GITHUB</div><div class="v">github.com/SLekhana</div></div>
+        <span class="arrow">↗</span>
+      </a>
+      <a href="https://medium.com/me/stories?tab=posts-published" target="_blank" rel="noopener">
+        <div><div class="lbl">MEDIUM</div><div class="v">@lekhana.sandra — published articles</div></div>
+        <span class="arrow">↗</span>
+      </a>
+      <a href="https://linkedin.com/in/lekhana-sandra-667bab1a0/" target="_blank" rel="noopener">
+        <div><div class="lbl">LINKEDIN</div><div class="v">in/lekhana-sandra</div></div>
+        <span class="arrow">↗</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="left">
+    <div class="logo-dot"></div>
+    <span>Lekhana Sandra · AI & ML Engineer · 2026</span>
+  </div>
+  <div class="right">
+    <span class="v">© 2026</span>
+    <span>Newark, NJ</span>
+  </div>
+</footer>
+
+</main>
+
+<script>
+/* ─── Boot ─── */
+const boot = document.getElementById('boot');
+setTimeout(() => boot.classList.add('done'), 2200);
+setTimeout(() => boot.remove(), 3000);
+
+/* ─── Uptime display ─── */
+const startTime = Date.now();
+const uptimeEl = document.getElementById('uptime');
+const latEl = document.getElementById('lat');
+setInterval(() => {
+  if (!uptimeEl) return;
+  const e = Math.floor((Date.now() - startTime) / 1000);
+  const h = String(Math.floor(e / 3600)).padStart(2, '0');
+  const m = String(Math.floor((e % 3600) / 60)).padStart(2, '0');
+  const s = String(e % 60).padStart(2, '0');
+  uptimeEl.textContent = h + ':' + m + ':' + s;
+}, 1000);
+
+/* ─── Cursor Glow ─── */
+const cursor = document.getElementById('cursorGlow');
+document.addEventListener('mousemove', (e) => {
+  cursor.style.left = e.clientX + 'px';
+  cursor.style.top = e.clientY + 'px';
+});
+document.addEventListener('mouseleave', () => cursor.style.opacity = '0');
+document.addEventListener('mouseenter', () => cursor.style.opacity = '1');
+
+/* ─── Typing Hero ─── */
+const phrases = [
+  'doing research at NJIT\'s IBAM Lab',
+  'building ML pipelines for polymer composites',
+  'open to ML / AI / DS roles in the US',
+  'fine-tuning a 600M-param solar model (R² = 0.9737)',
+  'writing about RAG and GenAI systems on Medium',
+  'applying for full-time and internship positions'
+];
+let pi = 0, ci = 0, isDel = false;
+const tEl = document.getElementById('typing');
+function type() {
+  const cur = phrases[pi];
+  if (!isDel) {
+    tEl.textContent = cur.slice(0, ++ci);
+    if (ci === cur.length) { isDel = true; setTimeout(type, 2200); return; }
+  } else {
+    tEl.textContent = cur.slice(0, --ci);
+    if (ci === 0) { isDel = false; pi = (pi + 1) % phrases.length; }
+  }
+  setTimeout(type, isDel ? 22 : 48);
+}
+type();
+
+/* ─── Counter Animations ─── */
+const counters = document.querySelectorAll('[data-counter]');
+const counterObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting && !entry.target.dataset.done) {
+      entry.target.dataset.done = '1';
+      const target = parseFloat(entry.target.dataset.counter);
+      const decimals = parseInt(entry.target.dataset.decimals || '0');
+      const suffix = entry.target.dataset.suffix || '';
+      const dur = 1800;
+      const start = performance.now();
+      const update = (now) => {
+        const t = Math.min((now - start) / dur, 1);
+        const eased = 1 - Math.pow(1 - t, 3);
+        const val = (target * eased).toFixed(decimals);
+        entry.target.innerHTML = val + (suffix ? `<span class="unit">${suffix}</span>` : '');
+        if (t < 1) requestAnimationFrame(update);
+      };
+      requestAnimationFrame(update);
+    }
+  });
+}, { threshold: 0.4 });
+counters.forEach(c => counterObserver.observe(c));
+
+/* ─── Sidenav Active ─── */
+const navLinks = document.querySelectorAll('nav.sidenav a');
+const sections = document.querySelectorAll('main section');
+window.addEventListener('scroll', () => {
+  const y = window.scrollY + 200;
+  sections.forEach((sec, i) => {
+    if (y >= sec.offsetTop && y < sec.offsetTop + sec.offsetHeight) {
+      navLinks.forEach(l => l.classList.remove('active'));
+      if (navLinks[i]) navLinks[i].classList.add('active');
+    }
+  });
+});
+
+/* ─── Adaptive Greeting ─── */
+const greetingEl = document.getElementById('adaptiveGreeting');
+const adaptiveHighlight = document.getElementById('adaptiveHighlight');
+const adaptiveMsg = document.getElementById('adaptiveMsg');
+
+function setGreeting() {
+  const h = new Date().getHours();
+  let g;
+  if (h >= 5 && h < 12) g = 'Good morning — glad you stopped by.';
+  else if (h >= 12 && h < 17) g = 'Good afternoon — hope you find what you\'re looking for.';
+  else if (h >= 17 && h < 21) g = 'Good evening — take a look around.';
+  else g = 'Late night browsing — appreciate the visit.';
+  greetingEl.textContent = g;
+  setTimeout(() => greetingEl.classList.add('visible'), 2500);
+}
+setGreeting();
+
+const sectionInterests = {
+  'projects': { msg: 'Browsing projects? The IBAM Lab work is first — it\'s the most current. Hit "Explain Simply" on any project for a plain-English version.' },
+  'career': { msg: 'Looking at experience? Two years at Capgemini (real production systems), now doing research at NJIT\'s IBAM Lab.' },
+  'stack': { msg: 'Checking the tech stack? These are tools I\'ve actually used in production or research — not just tutorials.' },
+  'graph': { msg: 'Exploring the skills map — hover any node to see how things connect.' },
+  'notes': { msg: 'Found the writing section — all articles are on Medium, link is there.' },
+  'chat': { msg: 'The assistant below can answer specific questions about any project or experience.' }
+};
+const visitedSections = new Set();
+const sectionObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting && entry.intersectionRatio > 0.2) {
+      const id = entry.target.id;
+      if (!visitedSections.has(id) && sectionInterests[id]) {
+        visitedSections.add(id);
+        adaptiveMsg.textContent = sectionInterests[id].msg;
+        adaptiveHighlight.classList.add('visible');
+        setTimeout(() => adaptiveHighlight.classList.remove('visible'), 5000);
+      }
+    }
+  });
+}, { threshold: 0.2 });
+sections.forEach(s => sectionObserver.observe(s));
+
+/* ─── Exploration Progress ─── */
+const exploreBar = document.getElementById('exploreBar');
+const exploreFill = document.getElementById('exploreFill');
+const explorePct = document.getElementById('explorePct');
+const exploreBadge = document.getElementById('exploreBadge');
+const exploreClose = document.getElementById('exploreClose');
+const exploredIds = new Set();
+let barDismissed = false;
+const totalSections = 9;
+const badges = [
+  { threshold: 20, label: 'CURIOUS' },
+  { threshold: 40, label: 'DIGGING IN' },
+  { threshold: 60, label: 'ENGAGED' },
+  { threshold: 80, label: 'THOROUGH' },
+  { threshold: 100, label: 'YOU\'VE SEEN IT ALL ✓' }
+];
+function updateProgress() {
+  const pct = Math.round((exploredIds.size / totalSections) * 100);
+  exploreFill.style.width = pct + '%';
+  explorePct.textContent = pct + '%';
+  const badge = badges.slice().reverse().find(b => pct >= b.threshold);
+  if (badge) { exploreBadge.textContent = badge.label; exploreBadge.classList.add('visible'); }
+  if (!barDismissed && exploredIds.size >= 1) exploreBar.classList.remove('hidden');
+}
+const progressObs = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) { exploredIds.add(entry.target.id); updateProgress(); }
+  });
+}, { threshold: 0.15 });
+sections.forEach(s => { if (s.id) progressObs.observe(s); });
+exploreClose.addEventListener('click', () => { barDismissed = true; exploreBar.classList.add('hidden'); });
+
+/* ─── Recruiter Mode ─── */
+const recruiterBtn = document.getElementById('recruiterBtn');
+recruiterBtn.addEventListener('click', () => {
+  document.body.classList.toggle('recruiter');
+  recruiterBtn.classList.toggle('active');
+});
+
+/* ─── Think Mode ─── */
+const thinkBtn = document.getElementById('thinkBtn');
+thinkBtn.addEventListener('click', () => {
+  document.body.classList.toggle('thinking');
+  thinkBtn.classList.toggle('think-active');
+  thinkBtn.innerHTML = document.body.classList.contains('thinking')
+    ? '🧠 THINKING ON'
+    : '🧠 <span class="full">HOW I THINK</span>';
+});
+
+/* ─── Case Study Toggle ─── */
+function toggleCase(btn) {
+  const panel = btn.closest('.project').querySelector('.case-panel');
+  const isOpen = panel.classList.toggle('open');
+  btn.textContent = isOpen ? '✕ CLOSE' : '📋 EXPLAIN SIMPLY';
+  btn.classList.toggle('case-open', isOpen);
+}
+
+/* ─── Surya Demo ─── */
+const wl = document.getElementById('wl');
+const ts = document.getElementById('ts');
+const noise = document.getElementById('noise');
+const wlOut = document.getElementById('wlOut');
+const tsOut = document.getElementById('tsOut');
+const irrOut = document.getElementById('irrOut');
+const r2Out = document.getElementById('r2Out');
+const latOut = document.getElementById('latOut');
+const predPath = document.getElementById('predPath');
+const predFill = document.getElementById('predFill');
+const actualPath = document.getElementById('actualPath');
+const livePoint = document.getElementById('livePoint');
+const gridLines = document.getElementById('gridLines');
+
+for (let i = 1; i < 5; i++) {
+  const lin = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+  lin.setAttribute('x1', 0); lin.setAttribute('x2', 700);
+  lin.setAttribute('y1', i * 56); lin.setAttribute('y2', i * 56);
+  lin.setAttribute('stroke', 'rgba(148,163,200,0.07)'); lin.setAttribute('stroke-dasharray', '2,4');
+  gridLines.appendChild(lin);
+}
+for (let i = 1; i < 7; i++) {
+  const lin = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+  lin.setAttribute('y1', 0); lin.setAttribute('y2', 280);
+  lin.setAttribute('x1', i * 100); lin.setAttribute('x2', i * 100);
+  lin.setAttribute('stroke', 'rgba(148,163,200,0.07)'); lin.setAttribute('stroke-dasharray', '2,4');
+  gridLines.appendChild(lin);
+}
+
+function buildSpectrum() {
+  const w = parseFloat(wl.value), t = parseFloat(ts.value), n = parseFloat(noise.value);
+  const seed = w * 0.011 + t * 0.07;
+  const points = 90;
+  let pred = '', actual = '', fill = '', livePtX = 0, livePtY = 0;
+  for (let i = 0; i <= points; i++) {
+    const x = (i / points) * 700;
+    const phase = (i / points) * Math.PI * 2.4 + seed;
+    const base = 140 + Math.sin(phase) * 60 + Math.sin(phase * 2.3) * 22 + Math.cos(phase * 0.7 + seed) * 18;
+    const noiseAdd = (Math.sin(i * 7.3 + seed * 13) * 0.5 - 0.5) * (n / 100) * 60;
+    const pY = Math.max(20, Math.min(260, base));
+    const aY = Math.max(20, Math.min(260, base + noiseAdd));
+    pred += (i === 0 ? 'M ' : ' L ') + x.toFixed(1) + ' ' + pY.toFixed(1);
+    actual += (i === 0 ? 'M ' : ' L ') + x.toFixed(1) + ' ' + aY.toFixed(1);
+    fill += (i === 0 ? 'M ' : ' L ') + x.toFixed(1) + ' ' + pY.toFixed(1);
+    if (i === Math.floor(points * 0.65)) { livePtX = x; livePtY = pY; }
+  }
+  fill += ' L 700 280 L 0 280 Z';
+  predPath.setAttribute('d', pred); actualPath.setAttribute('d', actual); predFill.setAttribute('d', fill);
+  livePoint.setAttribute('cx', livePtX); livePoint.setAttribute('cy', livePtY);
+  wlOut.textContent = w + ' Å'; tsOut.textContent = '+' + t + 'd';
+  irrOut.textContent = (1.2 + Math.sin(seed) * 0.6 + Math.cos(seed * 1.3) * 0.3).toFixed(3) + ' W/m²';
+  r2Out.textContent = (0.97 - (n / 100) * 0.06 + Math.sin(seed * 0.4) * 0.005).toFixed(4);
+  latOut.textContent = (10 + Math.floor(Math.random() * 8)) + ' ms';
+}
+[wl, ts, noise].forEach(el => el.addEventListener('input', buildSpectrum));
+buildSpectrum();
+
+/* ─── Knowledge Graph ─── */
+(function() {
+  const canvas = document.getElementById('kgCanvas');
+  const ctx = canvas.getContext('2d');
+  let hoveredNode = null;
+
+  const nodes = [
+    { id: 'python', label: 'Python', type: 'skill', x: 0.18, y: 0.50 },
+    { id: 'pytorch', label: 'PyTorch', type: 'skill', x: 0.30, y: 0.32 },
+    { id: 'nlp', label: 'NLP', type: 'domain', x: 0.22, y: 0.72 },
+    { id: 'aws', label: 'AWS', type: 'skill', x: 0.75, y: 0.68 },
+    { id: 'spark', label: 'Spark / Kafka', type: 'skill', x: 0.68, y: 0.82 },
+    { id: 'faiss', label: 'FAISS', type: 'skill', x: 0.40, y: 0.78 },
+    { id: 'langchain', label: 'LangChain', type: 'skill', x: 0.50, y: 0.60 },
+    { id: 'ibam', label: 'IBAM Lab', type: 'project', x: 0.20, y: 0.12 },
+    { id: 'materials', label: 'Materials ML', type: 'domain', x: 0.08, y: 0.30 },
+    { id: 'surya', label: 'Surya Thesis', type: 'project', x: 0.42, y: 0.18 },
+    { id: 'rag', label: 'RAG System', type: 'project', x: 0.60, y: 0.28 },
+    { id: 'fraud', label: 'Fraud Detection', type: 'project', x: 0.78, y: 0.42 },
+    { id: 'yolo', label: 'YOLOv1', type: 'project', x: 0.15, y: 0.28 },
+    { id: 'vision', label: 'Computer Vision', type: 'domain', x: 0.06, y: 0.48 },
+    { id: 'genai', label: 'GenAI / LLM', type: 'domain', x: 0.56, y: 0.46 },
+    { id: 'mlops', label: 'MLOps', type: 'domain', x: 0.85, y: 0.55 },
+    { id: 'cuda', label: 'CUDA', type: 'skill', x: 0.08, y: 0.62 },
+    { id: 'capgemini', label: 'Capgemini', type: 'project', x: 0.88, y: 0.28 },
+    { id: 'xgb', label: 'XGBoost', type: 'skill', x: 0.82, y: 0.70 },
+    { id: 'njit', label: 'NJIT Research', type: 'project', x: 0.50, y: 0.06 },
+  ];
+
+  const edges = [
+    ['python', 'pytorch'], ['python', 'nlp'], ['python', 'faiss'], ['python', 'ibam'],
+    ['pytorch', 'surya'], ['pytorch', 'yolo'], ['pytorch', 'vision'], ['pytorch', 'ibam'],
+    ['nlp', 'rag'], ['nlp', 'langchain'], ['nlp', 'capgemini'],
+    ['faiss', 'rag'], ['langchain', 'rag'], ['langchain', 'fraud'],
+    ['rag', 'genai'], ['genai', 'capgemini'], ['genai', 'fraud'],
+    ['fraud', 'aws'], ['fraud', 'spark'], ['fraud', 'xgb'],
+    ['aws', 'mlops'], ['aws', 'capgemini'], ['spark', 'aws'],
+    ['surya', 'njit'], ['surya', 'vision'], ['yolo', 'vision'],
+    ['cuda', 'yolo'], ['mlops', 'capgemini'], ['njit', 'pytorch'],
+    ['xgb', 'mlops'], ['ibam', 'materials'], ['ibam', 'njit'],
+    ['materials', 'python'],
+  ];
+
+  const colors = { skill: '#22D3EE', project: '#34D399', domain: '#8B5CF6' };
+
+  function resize() {
+    const rect = canvas.parentElement.getBoundingClientRect();
+    canvas.width = rect.width * window.devicePixelRatio;
+    canvas.height = 520 * window.devicePixelRatio;
+    canvas.style.width = rect.width + 'px';
+    canvas.style.height = '520px';
+    ctx.setTransform(1,0,0,1,0,0);
+    ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
+    draw();
+  }
+
+  function getPos(node) {
+    const rect = canvas.getBoundingClientRect();
+    return { x: node.x * rect.width, y: node.y * rect.height };
+  }
+
+  function draw() {
+    const rect = canvas.getBoundingClientRect();
+    const rw = rect.width, rh = rect.height;
+    ctx.clearRect(0, 0, rw, rh);
+    edges.forEach(([a, b]) => {
+      const na = nodes.find(n => n.id === a), nb = nodes.find(n => n.id === b);
+      if (!na || !nb) return;
+      const pa = getPos(na), pb = getPos(nb);
+      const isHovered = hoveredNode && (hoveredNode.id === a || hoveredNode.id === b);
+      ctx.beginPath(); ctx.moveTo(pa.x, pa.y); ctx.lineTo(pb.x, pb.y);
+      ctx.strokeStyle = isHovered ? 'rgba(34,211,238,0.5)' : 'rgba(148,163,200,0.12)';
+      ctx.lineWidth = isHovered ? 1.5 : 1; ctx.stroke();
+    });
+    nodes.forEach(node => {
+      const p = getPos(node);
+      const isHovered = hoveredNode && hoveredNode.id === node.id;
+      const isConnected = hoveredNode && edges.some(([a, b]) => (a === hoveredNode.id && b === node.id) || (b === hoveredNode.id && a === node.id));
+      const baseR = node.type === 'project' ? 10 : node.type === 'domain' ? 9 : 7;
+      const r = isHovered ? baseR + 4 : isConnected ? baseR + 2 : baseR;
+      const color = colors[node.type];
+      if (isHovered || isConnected) {
+        const glow = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, r * 3);
+        glow.addColorStop(0, color + '4D'); glow.addColorStop(1, 'transparent');
+        ctx.beginPath(); ctx.arc(p.x, p.y, r * 3, 0, Math.PI * 2); ctx.fillStyle = glow; ctx.fill();
+      }
+      ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
+      ctx.fillStyle = isHovered ? color : (isConnected ? color + 'CC' : color + '55');
+      ctx.fill();
+      ctx.strokeStyle = color + (isHovered ? 'FF' : 'AA'); ctx.lineWidth = 1.5; ctx.stroke();
+      ctx.fillStyle = isHovered ? '#E6EAF2' : (isConnected ? '#C0CAD8' : '#98A0B3');
+      ctx.font = `${isHovered ? '500 12' : '11'}px "JetBrains Mono", monospace`;
+      ctx.textAlign = 'center';
+      ctx.fillText(node.label, p.x, p.y + r + 14);
+    });
+  }
+
+  canvas.addEventListener('mousemove', (e) => {
+    const rect = canvas.getBoundingClientRect();
+    const mx = e.clientX - rect.left, my = e.clientY - rect.top;
+    let found = null;
+    for (const node of nodes) {
+      const p = getPos(node);
+      if (Math.hypot(mx - p.x, my - p.y) < 18) { found = node; break; }
+    }
+    if (found !== hoveredNode) { hoveredNode = found; draw(); }
+    canvas.style.cursor = found ? 'pointer' : 'crosshair';
+  });
+  canvas.addEventListener('mouseleave', () => { hoveredNode = null; draw(); });
+  window.addEventListener('resize', resize);
+
+  const kgObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { resize(); kgObs.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  kgObs.observe(canvas.parentElement);
+})();
+
+/* ─── Chat Knowledge Base ─── */
+const knowledge = [
+  {
+    keys: ['ibam', 'lab', 'guvendiren', 'polymer', 'bioprint', 'materials', 'composite', 'pla', 'pbat', 'biodegradable', 'mcc', 'ha', '3d'],
+    answer: "I'm currently a Research Assistant at NJIT's <strong>IBAM Lab</strong> (Integrative Biomaterials and Additive Manufacturing Lab), under Prof. Dr. Murat Guvendiren. My work applies ML to biodegradable polymer composite research for 3D bioprinting — building predictive models for material properties (printability, mechanical behavior, degradation) so researchers can navigate formulation spaces more efficiently without running every experiment. It's interdisciplinary work that requires me to understand polymer chemistry well enough to build models that are actually useful to the scientists.",
+    src: "research.ibam_lab"
+  },
+  {
+    keys: ['surya', 'thesis', 'nasa', 'ibm', 'solar', 'euv', 'suryabench', 'r2', 'r²', '0.97', 'terratorch', 'flaredb'],
+    answer: "For my NJIT thesis, I validated <strong>Surya</strong> — NASA-IBM's 600M+ parameter vision transformer pretrained on 12+ years of SDO solar imagery — across four SuryaBench tasks. The core task was EUV spectra prediction: using AIA multi-channel images to reconstruct irradiance from a decommissioned instrument. I achieved <strong>R² = 0.9737</strong> by fine-tuning with PyTorch + IBM's TerraTorch on NJIT's HPC cluster, building custom DataLoaders for the data pipeline. Results are being prepared for academic workshop submission.",
+    src: "research.surya_thesis"
+  },
+  {
+    keys: ['capgemini', 'work', 'experience', 'senior analyst', 'industry', 'india', 'star performer'],
+    answer: "I spent two years at Capgemini (Aug 2022 – Dec 2024), starting as an AI Research Intern and being promoted to <strong>Senior Analyst (AI Engineer)</strong>. I owned production NLP pipelines — BERT/DistilBERT fine-tuning, SpaCy NER, GPT summarization — over 10K+ documents, running on AWS. Built the full MLOps infrastructure: drift detection, automated retraining, A/B experimentation. Won the <strong>Star Performer Award</strong> for measurable business impact: 30% faster decisions, 35% shorter deploy cycles, 40% latency reduction.",
+    src: "experience.capgemini"
+  },
+  {
+    keys: ['rag', 'retrieval', 'genai', 'llm', 'gpt', 'langchain', 'faiss', 'chromadb', 'bm25', 'hybrid', 'survey'],
+    answer: "I built an end-to-end <strong>RAG system</strong> at Capgemini over 100K+ survey responses. Hybrid retrieval (BM25 + dense FAISS) with ChromaDB for persistent storage, prompt guardrails to prevent hallucination, few-shot examples, and chain-of-thought prompting. Evaluated via ROUGE, held-out theme sets, and human review. Improved theme detection <strong>20% over keyword search</strong> and cut review time by 50%. I also write a Medium series on building these systems.",
+    src: "projects.rag"
+  },
+  {
+    keys: ['fraud', 'detection', 'anomaly', 'autoencoder', 'streaming', 'kafka', 'transaction'],
+    answer: "<strong>Real-Time Fraud Detection with LLM Explainability.</strong> Stacked AutoEncoder anomaly scoring + Gradient Boosting, with engineered features (transaction velocity, geolocation haversine, merchant risk). LangChain + GPT-4 auto-generates plain-English fraud justifications from SHAP values. Streaming via Kafka + Spark + AWS Lambda. Results: <strong>+15% precision, −90% false negatives, −40% latency</strong>.",
+    src: "projects.fraud"
+  },
+  {
+    keys: ['yolo', 'object detection', 'cnn', 'computer vision', 'pascal voc', 'cuda'],
+    answer: "<strong>YOLOv1 from scratch in PyTorch.</strong> Full implementation of the 2016 paper: 24-layer CNN, 7×7 grid detection head, bounding box regression, multi-class prediction. I wrote a custom CUDA NMS kernel to eliminate a CPU bottleneck. Result: <strong>92% mAP on Pascal VOC</strong>, 45 FPS inference, 3× throughput. GitHub: github.com/SLekhana/yolov1-pytorch.",
+    src: "projects.yolov1"
+  },
+  {
+    keys: ['skill', 'stack', 'tool', 'framework', 'language', 'pytorch', 'python'],
+    answer: "Core stack: <strong>Research</strong> — foundation models, ViT, RAG, LoRA/PEFT, RAGAS eval. <strong>Modeling</strong> — PyTorch, Hugging Face, LangChain, XGBoost, SpaCy. <strong>Data</strong> — Spark, Kafka, Airflow, Databricks, FAISS, ChromaDB, PostgreSQL, Snowflake. <strong>Deployment</strong> — AWS (SageMaker, ECS, Lambda), Docker, Kubernetes, MLflow. <strong>Languages</strong> — Python (primary), SQL, R, C++, Java.",
+    src: "skills"
+  },
+  {
+    keys: ['education', 'school', 'njit', 'masters', 'degree', 'gpa', 'b.tech', 'bachelor'],
+    answer: "<strong>M.S. Data Science (Computational Track)</strong> at NJIT — Jan 2025 → Dec 2026, GPA 3.55. Teaching Assistant for the NJIT eSTEM Challenge program. <strong>B.Tech Computer Science & Engineering</strong> at Madanapalle Institute of Technology, India — 2018 → 2022, GPA 3.38.",
+    src: "education"
+  },
+  {
+    keys: ['contact', 'email', 'reach', 'phone', 'linkedin', 'connect', 'hire'],
+    answer: "Email: <strong>lekhana.sandra@gmail.com</strong> · Phone: <strong>+1 (862) 372-0906</strong> · GitHub: github.com/SLekhana · LinkedIn: in/lekhana-sandra · Medium: @lekhana.sandra. Based in Newark, NJ — open to relocation. I reply within 24 hours.",
+    src: "contact"
+  },
+  {
+    keys: ['role', 'looking', 'apply', 'available', 'hiring', 'intern', 'full-time', 'opt', 'visa', 'job'],
+    answer: "Open to <strong>ML Engineer, Data Scientist, AI Engineer, GenAI Engineer, ML Research Engineer/Scientist, and Data Engineer</strong> roles — full-time and internships. Based in Newark, NJ, open to relocation across the US. F-1 / OPT eligible. I have tailored résumés for each track.",
+    src: "availability"
+  },
+  {
+    keys: ['medium', 'blog', 'article', 'write'],
+    answer: "I publish on Medium (@lekhana.sandra) — a series on building GenAI systems covering RAG foundations, FAISS and vector stores, hybrid retrieval, LangChain, and prompt engineering with guardrails. Part 6 on RAGAS evaluation is in progress. All published articles: medium.com/me/stories?tab=posts-published",
+    src: "writing"
+  },
+  {
+    keys: ['ta', 'teaching', 'estem', 'mentor'],
+    answer: "Teaching Assistant for NJIT's eSTEM Challenge program — I mentor students on AI/ML research methodology, deep learning, and Python. It's one of the most useful things I do: explaining concepts clearly forces you to actually know them.",
+    src: "teaching"
+  },
+  {
+    keys: ['why', 'unique', 'different', 'stand out', 'special'],
+    answer: "Three things that are genuinely unusual: <strong>(1)</strong> I've validated a 600M-param NASA/IBM foundation model from scratch — most people use foundation models, I've stress-tested one. <strong>(2)</strong> I do interdisciplinary ML research at IBAM Lab where the models have to be explainable to materials scientists — that's a different skill than just getting accuracy up. <strong>(3)</strong> Two years of production NLP at Capgemini — real systems, real AWS infrastructure, real business impact.",
+    src: "differentiators"
+  },
+  {
+    keys: ['hello', 'hi ', 'hey', 'greetings', 'what can you'],
+    answer: "Hi! I can tell you about Lekhana's research at NJIT's IBAM Lab, her work at Capgemini, her projects (RAG, fraud detection, YOLOv1, solar model), what she's looking for, or how to reach her. What would you like to know?",
+    src: "greeting"
+  }
+];
+
+const fallback = {
+  answer: "I can answer questions about Lekhana's background, projects, and availability. Try asking about her <strong>IBAM Lab research</strong>, <strong>Capgemini experience</strong>, <strong>RAG or GenAI work</strong>, <strong>the Surya thesis</strong>, or <strong>contact info</strong>.",
+  src: "fallback"
+};
+
+function findAnswer(q) {
+  const lower = q.toLowerCase();
+  let best = null, bestScore = 0;
+  for (const item of knowledge) {
+    const score = item.keys.reduce((s, k) => s + (lower.includes(k) ? k.length : 0), 0);
+    if (score > bestScore) { bestScore = score; best = item; }
+  }
+  return bestScore >= 2 ? best : fallback;
+}
+
+const chatBody = document.getElementById('chatBody');
+const chatInput = document.getElementById('chatInput');
+const chatSend = document.getElementById('chatSend');
+const chatSuggest = document.getElementById('chatSuggest');
+
+function addMsg(text, who, src) {
+  const m = document.createElement('div');
+  m.className = 'msg ' + who;
+  m.innerHTML = text + (src ? `<span class="src"><span class="tag">[source]</span> ${src}</span>` : '');
+  chatBody.appendChild(m);
+  chatBody.scrollTop = chatBody.scrollHeight;
+}
+function addTyping() {
+  const m = document.createElement('div');
+  m.className = 'msg bot typing';
+  m.innerHTML = '<span></span><span></span><span></span>';
+  m.id = 'typingMsg';
+  chatBody.appendChild(m);
+  chatBody.scrollTop = chatBody.scrollHeight;
+}
+function removeTyping() {
+  const t = document.getElementById('typingMsg');
+  if (t) t.remove();
+}
+function ask(q) {
+  if (!q.trim()) return;
+  addMsg(q, 'user');
+  chatInput.value = '';
+  addTyping();
+  setTimeout(() => {
+    removeTyping();
+    const a = findAnswer(q);
+    addMsg(a.answer, 'bot', a.src);
+  }, 600 + Math.random() * 700);
+}
+chatSend.addEventListener('click', () => ask(chatInput.value));
+chatInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') ask(chatInput.value); });
+chatSuggest.querySelectorAll('button').forEach(b => b.addEventListener('click', () => ask(b.dataset.q)));
+
+/* ─── Scroll Reveal ─── */
+const revealEls = document.querySelectorAll('section, .about-block, .tl-item, .project, .note, .skill-layer');
+revealEls.forEach(e => e.classList.add('reveal'));
+const revealObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); revealObs.unobserve(e.target); } });
+}, { threshold: 0.08 });
+revealEls.forEach(e => revealObs.observe(e));
+</script>
+
+</body>
+</html>
