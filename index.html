@@ -121,6 +121,13 @@
   .mode-btn:hover { border-color: var(--cyan); color: var(--cyan); }
   .mode-btn.active { background: var(--cyan); color: var(--bg-0); border-color: var(--cyan); }
   .mode-btn.think-active { background: var(--violet); color: white; border-color: var(--violet); }
+  .contact-btn {
+    font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em; padding: 6px 14px;
+    border: 1px solid var(--emerald); background: transparent; color: var(--emerald);
+    cursor: pointer; transition: all 0.25s ease; border-radius: 2px; text-transform: uppercase;
+    text-decoration: none; display: inline-flex; align-items: center; gap: 6px; margin-left: 6px;
+  }
+  .contact-btn:hover { background: var(--emerald); color: var(--bg-0); }
 
   nav.sidenav {
     position: fixed; right: 28px; top: 50%; transform: translateY(-50%);
@@ -515,6 +522,7 @@
       <button class="mode-btn" id="recruiterBtn" title="Recruiter View: highlights impact, hides deep technical detail">👔 <span class="full">RECRUITER VIEW</span></button>
       <button class="mode-btn" id="thinkBtn" title="Show my reasoning behind every project decision">🧠 <span class="full">HOW I THINK</span></button>
     </div>
+    <a class="contact-btn" href="mailto:lekhana.sandra@gmail.com">✉ CONTACT ME</a>
   </div>
 </header>
 
@@ -1095,32 +1103,32 @@
   </p>
 
   <div class="notes">
-    <a class="note" href="https://medium.com/me/stories?tab=posts-published" target="_blank" rel="noopener">
+    <a class="note" href="https://medium.com/@lekhana.sandra" target="_blank" rel="noopener">
       <div class="num">PART 01</div>
       <h5>Foundations of Modern GenAI Systems</h5>
       <div class="meta"><span>medium.com</span><span class="read">READ →</span></div>
     </a>
-    <a class="note" href="https://medium.com/me/stories?tab=posts-published" target="_blank" rel="noopener">
+    <a class="note" href="https://medium.com/@lekhana.sandra" target="_blank" rel="noopener">
       <div class="num">PART 02</div>
       <h5>From Embeddings to Vector Stores: FAISS in Practice</h5>
       <div class="meta"><span>medium.com</span><span class="read">READ →</span></div>
     </a>
-    <a class="note" href="https://medium.com/me/stories?tab=posts-published" target="_blank" rel="noopener">
+    <a class="note" href="https://medium.com/@lekhana.sandra" target="_blank" rel="noopener">
       <div class="num">PART 03</div>
       <h5>Hybrid Retrieval: Why BM25 + Dense Wins</h5>
       <div class="meta"><span>medium.com</span><span class="read">READ →</span></div>
     </a>
-    <a class="note" href="https://medium.com/me/stories?tab=posts-published" target="_blank" rel="noopener">
+    <a class="note" href="https://medium.com/@lekhana.sandra" target="_blank" rel="noopener">
       <div class="num">PART 04</div>
       <h5>Building RAG Pipelines with LangChain</h5>
       <div class="meta"><span>medium.com</span><span class="read">READ →</span></div>
     </a>
-    <a class="note" href="https://medium.com/me/stories?tab=posts-published" target="_blank" rel="noopener">
+    <a class="note" href="https://medium.com/@lekhana.sandra" target="_blank" rel="noopener">
       <div class="num">PART 05</div>
       <h5>Prompt Engineering with Guardrails</h5>
       <div class="meta"><span>medium.com</span><span class="read">READ →</span></div>
     </a>
-    <a class="note" href="https://medium.com/me/stories?tab=posts-published" target="_blank" rel="noopener">
+    <a class="note" href="https://medium.com/@lekhana.sandra" target="_blank" rel="noopener">
       <div class="num">MORE STORIES</div>
       <h5>See all published articles on Medium</h5>
       <div class="meta"><span>medium.com/@lekhana.sandra</span><span class="read">READ ALL →</span></div>
@@ -1197,7 +1205,7 @@
         <div><div class="lbl">GITHUB</div><div class="v">github.com/SLekhana</div></div>
         <span class="arrow">↗</span>
       </a>
-      <a href="https://medium.com/me/stories?tab=posts-published" target="_blank" rel="noopener">
+      <a href="https://medium.com/@lekhana.sandra" target="_blank" rel="noopener">
         <div><div class="lbl">MEDIUM</div><div class="v">@lekhana.sandra — published articles</div></div>
         <span class="arrow">↗</span>
       </a>
@@ -1360,7 +1368,7 @@ const exploreBadge = document.getElementById('exploreBadge');
 const exploreClose = document.getElementById('exploreClose');
 const exploredIds = new Set();
 let barDismissed = false;
-const totalSections = 9;
+const totalSections = 10;
 const badges = [
   { threshold: 20, label: 'CURIOUS' },
   { threshold: 40, label: 'DIGGING IN' },
@@ -1638,7 +1646,7 @@ const knowledge = [
   },
   {
     keys: ['medium', 'blog', 'article', 'write'],
-    answer: "I publish on Medium (@lekhana.sandra) — a series on building GenAI systems covering RAG foundations, FAISS and vector stores, hybrid retrieval, LangChain, and prompt engineering with guardrails. Part 6 on RAGAS evaluation is in progress. All published articles: medium.com/me/stories?tab=posts-published",
+    answer: "I publish on Medium (@lekhana.sandra) — a series on building GenAI systems covering RAG foundations, FAISS and vector stores, hybrid retrieval, LangChain, and prompt engineering with guardrails. Part 6 on RAGAS evaluation is in progress. All published articles: medium.com/@lekhana.sandra",
     src: "writing"
   },
   {
